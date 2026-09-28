@@ -23,7 +23,7 @@ by hand.
 
 ## Place path nodes
 
-1. In the Actor Class browser, select NavigationPoint > PathNode.
+1. In the Actor Class browser, expand `Actor` > `NavigationPoint` and select `PathNode`.
 2. Right-click the floor where AI walks and click **Add PathNode here**.
 3. Repeat along every route the AI must take: corridors, doorways, around furniture, and
    in every room.
@@ -67,7 +67,8 @@ in the air. The path build links them to each other and to the ground nodes belo
 Cameras and turrets do not move and need no flying nodes. A map without security bots needs
 none either. See [31-Security.md](31-Security.md) for the bots.
 
-1. In the Actor Class browser, select NavigationPoint > PathNode > FlyingPathNode.
+1. In the Actor Class browser, expand `Actor` > `NavigationPoint` > `PathNode` and select
+   `FlyingPathNode`.
 2. Right-click the floor below the place where the node belongs and click **Add FlyingPathNode
    here**. Then move the node up into the air.
 3. Repeat over the space where the bots fly.
@@ -124,14 +125,16 @@ Examples of the messages:
 | --- | --- |
 | No navigation point list. Paths define needed. | The path build has never run. |
 | Only N PlayerStarts in this level | The map has fewer starts than the review expects. |
-| No navigation point associated with this mover! | A mover that AI must cross has no lift or door navigation point. |
+| No navigation point associated with this mover! | A mover has no lift or door navigation point. The game's own maps have none on their movers. |
 
 ### Movers and doors
 
-A mover in the AI's route needs a navigation point that describes it. The Door actor in the
-Engine package marks a mover that opens for AI. Set bAutoDoor on the mover to let the build
-create the Door navigation point for it. Lift navigation points for elevators are not
-covered in this guide.
+The game's doors are navigation points themselves. Place a door from `Doors.pkg` in the
+opening and a path node on each side of it. The path build links the nodes through the door.
+See [12-Doors.md](12-Doors.md).
+
+The game's own maps have no Door or lift navigation point on a mover, and no mover with
+bAutoDoor set.
 
 ## Limits
 

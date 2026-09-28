@@ -34,8 +34,8 @@ reach.
 
 ## Place patrol points
 
-1. In the Actor Class browser, select NavigationPoint > PathNode > PatrolPoint. The class is
-   in the `ShockAI` package, which is always loaded.
+1. In the Actor Class browser, expand `Actor` > `NavigationPoint` > `PathNode` and select
+   `PatrolPoint`. The class is in the `ShockAI` package, which is always loaded.
 2. Right-click the floor at a stop of the route and click **Add PatrolPoint here**.
 3. Rotate the actor so that its arrow points where the splicer looks while it waits at the
    stop. In the Top viewport, hold Ctrl and right-drag to turn the actor. Only the yaw

@@ -17,9 +17,10 @@ Delay. BioShock has no node graph. Everything is a row in the Actions list of a 
 - You can place a Script actor, set its `Label`, `scriptMessageClass` and `TriggeredBy`, and
   add actions to its `Actions` list. See [20-Scripting-Basics.md](20-Scripting-Basics.md).
 - You know the property grid: the Add, Empty, Insert and Delete buttons on array rows, and
-  the New line that creates an inner object. See
-  [03-Interface-Tour.md](03-Interface-Tour.md) and
-  [09-Actors-and-Properties.md](09-Actors-and-Properties.md).
+  the action drop-down of an `Actions` entry. See
+  [03-Interface-Tour.md](03-Interface-Tour.md),
+  [09-Actors-and-Properties.md](09-Actors-and-Properties.md) and "Editing the Actions list" in
+  [20-Scripting-Basics.md](20-Scripting-Basics.md).
 - You can test a map with Play Map. See
   [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md).
 
@@ -111,16 +112,19 @@ omits the Else part when `elseActions` is empty.
 
 To build a test:
 
-1. Add an `ActionIf` row to `Actions`. Expand it.
-2. Click Add on the `testsOr` row. The new `[0]` row opens.
-3. In its New line, select `BooleanStatement` and click New. The statement's fields appear.
+1. Add an entry to `Actions`. In its action drop-down, under `+ Script`, pick `If Statement`.
+   Expand it.
+2. Click Add on the `testsOr` row. A new `[0]` row appears.
+3. In the drop-down of `[0]`, under `+ Logic`, pick `Boolean Statement`. The statement's fields
+   appear.
 4. Fill in `lhs`, `logicOp` and `rhs`.
-5. Click Add on `trueActions`, select an action class, click New, and fill in its fields.
+5. Click Add on `trueActions`, pick an action in the drop-down of the new entry, and fill in its
+   fields.
 6. Repeat step 5 for `elseActions` if needed.
 
-Only statement classes can go in `testsOr`: `BooleanStatement`, `TruthStatement`,
-`AndStatement`, `OrStatement`, `NotStatement`, `ActionPropertyTest`, `ActionScriptNote` and the
-game's `ActionTestFact`.
+Only statement classes can go in `testsOr`, and the drop-down of a `testsOr` entry lists only
+them: `BooleanStatement`, `TruthStatement`, `AndStatement`, `OrStatement`, `NotStatement`,
+`ActionPropertyTest`, `ActionScriptNote` and the game's `ActionTestFact`.
 
 ### BooleanStatement
 
@@ -156,9 +160,8 @@ replace the variables:
 Examples from the game's own maps: `global_FrameQuest == 0`, `global_bal >= global_tolerance`,
 `global_Friend1Clue == given`, `Global_AreDrunk != True`.
 
-To compare a variable, type its name in `lhs` or `rhs`. The BioShock editor records the name
-in the Bindings list of the statement (see "The Bindings list"). The sentence shows the name.
-At run time the variable's value takes its place.
+To compare a variable, type its name in `lhs` or `rhs`. The field and the sentence show the
+name. At run time the variable's value takes its place. See "Read a variable in a field".
 
 **NOTE:** If no variable of that name exists when the statement runs, the statement compares
 the name itself as text. `Global_Started == True` is then false, and stays false. Create the variable
@@ -181,31 +184,27 @@ These statements combine other statements.
 | `NotStatement` | `rhs` | `NOT(<rhs>)` | `rhs` is false. |
 
 `lhs` and `rhs` are boolean fields. A literal True or False in them is of no use. Each field
-takes its value from a nested statement, and the nested statement lives in the Bindings list of
-the And, Or or Not statement. This is the procedure for one nested statement. You add every
-other nested action in this document the same way.
+takes its value from a nested statement, made with the Use Action button of the field (see
+"Nested actions"). The procedure for an `AndStatement`:
 
-1. Add an `AndStatement` to `testsOr` (Add, select `AndStatement`, New). Expand it.
-2. Expand the Bindings row at the end of its rows. The row's name is `resolveInfoList`.
-3. Click Add on `resolveInfoList`. The new entry opens. It has three fields: `Action`,
-   `Variable` and `PropertyName`.
-4. Type `lhs` in `PropertyName`. This names the field of the `AndStatement` that the entry feeds.
-5. Expand `Action`. In its New line, select `BooleanStatement` and click New. The nested
-   statement's fields appear in place.
-6. Fill in the nested `lhs`, `logicOp` and `rhs`. Leave `Variable` empty.
-7. Click Add on `resolveInfoList` again. Type `rhs` in `PropertyName` and create the second
-   nested statement under `Action`.
+1. Add an entry to `testsOr`. In its drop-down, pick `And Statement`. Expand it.
+2. Click the `lhs` row. Click the **Use Action (Off)** button at the right end of the row. The
+   button now reads **Use Action (On)**.
+3. Click the arrow at the right end of the `lhs` value. Under `+ Logic`, pick
+   `Boolean Statement`. The nested statement's fields appear under `lhs`.
+4. Fill in the nested `lhs`, `logicOp` and `rhs`.
+5. Do steps 2 to 4 again for the `rhs` row of the `AndStatement`.
 
 The sentence of the `AndStatement` now reads, for example,
 `(global_FrameQuest >= 4) AND (global_Frame3Used != 0)`.
 
-A nested statement can itself be an `AndStatement` or `OrStatement` with its own Bindings. The
-game's own maps nest two levels deep, for example `A AND (B AND C)`.
+A nested statement can itself be an `AndStatement` or `OrStatement` with its own nested
+statements. The game's own maps nest two levels deep, for example `A AND (B AND C)`.
 
 ### ActionPropertyTest
 
 `ActionPropertyTest` tests a numeric property of actors by Label. It needs no variable and no
-binding. The sentence reads `<maxPasses> <Label>.<propertyPath> <op> <Value>`, or `all` when
+nested action. The sentence reads `<maxPasses> <Label>.<propertyPath> <op> <Value>`, or `all` when
 `maxPasses` is -1.
 
 | Property | Meaning |
@@ -341,11 +340,11 @@ the map keeps the values. An `ActionIf` on a first-visit flag then sets the rest
 
 `ActionVariableIncrement` and `ActionVariableDecrement` change the variable in place. They are
 the only arithmetic used by the game's own maps as a row. The other actions return a value and
-change nothing by themselves. Use them as a nested action in a Bindings entry, for example
-under the `rhs` of an `ActionVariableAssign`:
+change nothing by themselves. Use them as a nested action in a field, for example in the `rhs`
+of an `ActionVariableAssign`:
 
-- `ActionVariableAssign` with `lhs=Counter`, and a Bindings entry `PropertyName=rhs`,
-  `Action=ActionVariableAdd` with `lhs=Counter`, `rhs=5`. Sentence: `Counter = Counter + 5`.
+- `ActionVariableAssign` with `lhs=Counter`. On its `rhs`, Use Action (On) with `Addition`
+  (`ActionVariableAdd`), `lhs=Counter`, `rhs=5`. Sentence: `Counter = Counter + 5`.
 
 `ArithmeticStatement` works the same way inside a comparison. The game's own maps compare
 `global_TallyEnemiesPlasmided <= (global_TallyEnemiesKilled / 2)` with an `ArithmeticStatement`
@@ -357,56 +356,67 @@ To use a variable's value in a field of any action, type the variable's name in 
 Examples: `ActorLabel=global_RecVandalarmSoundMarkerName` on an `ActionPlayEffect`,
 `NewValue=Global_Count` on an `ActionSetProperty`, `Seconds=MyDelay` on an `ActionWait`.
 
-- In a text or name field, the field shows the name.
-- In a number field, the number shown does not change. The BioShock editor records the binding
-  and the sentence row of the action shows the variable name. That is how you check it.
-- At run time the variable's value replaces the field content. If the variable does not exist,
-  the field keeps its typed value.
+The field shows the variable's name, and so does the sentence row of the action. At run time
+the variable's value replaces the field content. If the variable does not exist, the field
+keeps the typed text as its value.
 
-**NOTE:** Do not give a variable the same name as a Label. A Label typed in a field is also
-recorded as a name. If a variable of that name exists, its value replaces the Label.
+A typed text is a variable name when it is one word, without spaces, with at least one letter,
+and is not `None`. A number, or a text with a space, is a plain value. Type a plain value to
+stop reading the variable.
 
-### The Bindings list
-
-Every action ends with a row named `resolveInfoList`, under the heading Bindings. It is an
-array. Each entry says where one field of the action gets its value when the action runs.
-
-| Field | Meaning |
-| --- | --- |
-| `Action` | A nested action. When the action runs, the nested action runs first and its result is written into the field named in `PropertyName`. |
-| `Variable` | A variable name. When the action runs, the variable's value is written into the field named in `PropertyName`. If no such variable exists, the field keeps its typed value. |
-| `PropertyName` | The name of the field of this action that the entry feeds, exactly as shown in the grid, for example `lhs`, `rhs`, `Seconds`, `NewValue`. |
-
-An entry uses `Action` or `Variable`, not both. A field with no entry keeps the value you typed.
-A script that uses only typed values needs no entries at all.
-
-The BioShock editor writes the `Variable` entries for you. When you type an identifier into a
-field, it adds an entry. An identifier is letters, digits, `_` and `.`; it is not `True`,
-`False`, `None` or a number. When you replace the identifier with a literal, the BioShock
-editor removes the entry. You add the `Action` entries by hand.
-
-Procedure (a): a variable in a field.
+Procedure: a variable in a field.
 
 1. Select the action row and expand it.
-2. Type the variable name in the field, for example `MyDelay` in `Seconds`.
-3. Expand `resolveInfoList`. One entry shows `Variable=MyDelay`, `PropertyName=Seconds`.
+2. Click the field, for example `Seconds` of `Wait n seconds`. The field's button must read
+   **Use Action (Off)**.
+3. Type the variable name, for example `MyDelay`. Press Enter.
 4. Check the sentence row of the action. It reads `Wait MyDelay seconds`.
 
-Procedure (b): a nested value action feeding a field. The example waits for the `MoveTime` of
-a mover, as the lift script of the game's own maps does.
+A field with a drop-down of fixed values, for example a True/False field or a `logicOp`, cannot
+hold a variable name. To read a variable into a True/False field, use a nested `Truth Statement`
+with the variable name in its `Value` (see "Nested actions").
 
-1. Add an `ActionWait` row and expand it.
-2. Expand `resolveInfoList` and click Add.
-3. Type `Seconds` in `PropertyName`.
-4. Expand `Action`. In the New line, select `ActionGetProperty` and click New.
-5. Fill in the nested action: `Object=Lift`, `Property=MoveTime`.
-6. Leave `Variable` empty. The value in `Seconds` does not matter. The nested action replaces
-   it when the action runs.
-7. Check the sentence row. It reads `Wait Get Lift.MoveTime seconds`.
+**NOTE:** Do not give a variable the same name as a Label. A Label typed in a field is also a
+variable name. If a variable of that name exists, its value replaces the Label.
 
-The same procedure nests `ActionGetMessageValue`, `ActionCalcDistance`, `ActionRandomNumber`,
-`ArithmeticStatement`, an `ActionVariable...` arithmetic action, or a statement. The nested
-action's own fields can carry variable names and their own Bindings.
+### Nested actions
+
+A field can take its value from a nested action: an action that computes a value, for example
+`Get Object Property`, `Get Message Value`, `Addition` or a statement. When the action runs,
+the nested action runs first and its result goes into the field. The **Use Action** button at
+the right end of a field's row switches between the two ways to fill the field:
+
+| Button | The field holds |
+| --- | --- |
+| **Use Action (Off)** | A typed value, or the name of a variable. |
+| **Use Action (On)** | A nested action. The value column shows the nested action's sentence and opens a drop-down of the actions that fit the field. |
+
+The drop-down of a field lists only the actions that can return a value for the field. The value
+actions, such as `Get Object Property`, appear on every field. The statements and tests appear
+only on True/False fields.
+
+Procedure: a nested action in a field. The example waits for the `MoveTime` of a mover, as the
+lift script of the game's own maps does.
+
+1. Add a `Wait n seconds` entry (`ActionWait`) and expand it.
+2. Click the `Seconds` row. Click **Use Action (Off)**. The button now reads
+   **Use Action (On)**.
+3. Click the arrow at the right end of the `Seconds` value. Under `+ Actor`, pick
+   `Get Object Property`. The nested action's fields appear under `Seconds`.
+4. Fill in the nested action: `Object=Lift`, `Property=MoveTime`.
+5. Check the sentence row. It reads `Wait Get Lift.MoveTime seconds`.
+
+The value typed in `Seconds` before step 2 does not matter. The nested action replaces it when
+the action runs. The nested action's own fields have their own Use Action button, so a nested
+action can have nested actions too.
+
+To remove a nested action, click **Use Action (On)** on the field. The button reads
+**Use Action (Off)** again, the nested action is deleted, and the field holds its typed value.
+To replace a nested action with another one, pick the other one in the drop-down. The settings
+of the old nested action are lost.
+
+Some fields have no Use Action button, for example `lhs` of `Assignment` (`ActionVariableAssign`),
+`bIsGameCritical` and `Note` of `Script Note`. They take only a typed value.
 
 ## Reading values
 
@@ -446,7 +456,7 @@ The value comes back as text. A class field comes back as `Class'Package.Name'`.
 the value in a variable.
 
 The lift script of the game's own maps tests which button sent the message with a
-`BooleanStatement`. Its `lhs` is bound to `ActionGetMessageValue` with `Property=RA`, and its
+`BooleanStatement`. Its `lhs` holds a nested `Get Message Value` with `Property=RA`, and its
 `rhs` is the button's Label.
 
 ### ActionCalcDistance
@@ -508,11 +518,11 @@ Watchers are rarely needed.
 | `ActionEnableWatcher` | `scriptName`, `watcherName` | `Enable watcher <scriptName>.<watcherName>` |
 | `ActionDisableWatcher` | `scriptName`, `watcherName` | `Disable watcher <scriptName>.<watcherName>` |
 
-To create a watcher, add `ActionCreateWatcher`, expand `newWatcher`, select `Watcher` in the
-New line and click New. Set `watcherName`. `watchedExpression` is a boolean field. Bind a
-statement to it through the Bindings list of the `Watcher`, with `PropertyName=watchedExpression`,
-the same way as for an `AndStatement`. A literal True fires the watcher on its first poll; a
-literal False never fires.
+To create a watcher, add `Create a new watcher` (`ActionCreateWatcher`) and expand it. Click
+`newWatcher` and pick `Watcher` in its drop-down. Set `watcherName`. `watchedExpression` is a
+True/False field. Give it a nested statement with its Use Action button, the same way as for
+an `AndStatement`. A literal True fires the watcher on its first poll; a literal False never
+fires.
 
 The watcher runs on its own after the action. Every second it evaluates the statement. When
 the statement is true, the watcher disables itself and sends a `MessageWatcher` under the
@@ -607,7 +617,7 @@ The door, AI, quest, effect-context and player actions are in
 | `ActionChangeLevel` | Loads another map. Does nothing while the player is dead. | `MapName`, `StartLocationLabel`, `bShowLoadingMessage`, `persist` (True) | `Change level to map <MapName>` |
 | `ActionOpenMenu` | Opens a menu of the game's interface. | `Menu`, `param_1`, `param_2` | `Open menu <Menu>` |
 | `ActionReturnToMainMenu` | Leaves the game to the main menu. | none | `Return to main menu` |
-| `ActionPrintClientMessage` | Prints text on the HUD. `bIsGameCritical` is False by default. | `MessageText`, `MessageType` | `Print '<MessageText>' to the HUD.` |
+| `ActionPrintClientMessage` | Prints text on the HUD. Set `MessageType` to `Important`. With an empty `MessageType` the game shows nothing. `bIsGameCritical` is False by default. | `MessageText`, `MessageType` | `Print '<MessageText>' to the HUD.` |
 | `ActionApplyImpulse` | Gives a physics actor a velocity. | `Target`, `Velocity`, `BoneName` | `Apply a velocity of <Velocity> on <Target>.` |
 | `ActionApplyConstantForce` | Pushes a physics actor for a time. | `Target`, `Force`, `Duration`, `Delay`, `BoneName` | `Apply a force of <Force> on <Target> for <Duration> seconds after waiting <Delay> seconds.` |
 | `ActionFreezeHavokActor` | Freezes or unfreezes a physics actor. | `Target`, `Freeze` (True), `ActivateWhenUnfreezing` (True) | `Freeze <Target>.` / `Unfreeze <Target>.` |
@@ -625,9 +635,7 @@ The door, AI, quest, effect-context and player actions are in
   or a deployed map. Check visible results as described in
   [Testing a script](20-Scripting-Basics.md#testing-a-script).
 - The BioShock editor does not check Labels, variable names, property names or nested
-  bindings. A wrong name shows only when the script runs.
-- A variable name typed in a number field does not appear in the field. Check the sentence
-  row or the Bindings list.
+  actions. A wrong name shows only when the script runs.
 - `scriptMessageClass` lists every message class, including abstract ones. `messageFilter`
   rows show an object path, not a sentence.
 - Empty and Delete on an array row have no confirmation. The `...` button on an action row

@@ -59,10 +59,13 @@ Script  Label=DoorScript  scriptMessageClass=MessageTriggerVolumeEnter  Triggere
 - `testsOr:`, `trueActions:`, `elseActions:` are the arrays of an `ActionIf`;
   `loopActions:` is the array of an `ActionLoop`.
 - `field <- ActionClass ...` means a nested action feeds the field. In the BioShock
-  editor this is an entry in the action's Bindings list (`resolveInfoList`): `Action` set to
-  the nested action, `PropertyName` set to the field. You add these entries by hand.
-- A variable name typed into a string field, such as `lhs="global_DoorsOpened"`, appears as
-  typed. The BioShock editor records the binding for it by itself.
+  editor, click the field's **Use Action (Off)** button so that it reads **Use Action (On)**,
+  then pick the nested action in the field's drop-down. See "Nested actions" in
+  [21-Scripting-Logic-and-Variables.md](21-Scripting-Logic-and-Variables.md).
+- A variable name typed into a field, such as `lhs="global_DoorsOpened"`, appears as typed.
+  The game reads the variable when the action runs.
+- The outlines use class names. The action drop-down shows other names. See "Action names in
+  the drop-down" in [22-Scripting-Action-Reference.md](22-Scripting-Action-Reference.md).
 - Enum values appear by name (`LT_Flicker`, `PL_High`, `LOGICOP_GREATEREQUAL`), as in the
   drop-downs.
 - `-- text` is a comment. `...` marks rows that are left out.
@@ -312,7 +315,7 @@ How to build it:
 
 1. Give every global flag a default with `ActionVariableAssignIfNotExist`.
 2. Test a "first time" flag with an `ActionIf`. Type the variable name into `lhs` and the
-   literal into `rhs`. The BioShock editor records the binding for `lhs` by itself.
+   literal into `rhs`.
 3. Inside the branch, set the rest of the flags with `ActionVariableAssign`. Then put the
    level into its start state: collision, spawners, pressure, hidden props, frozen props.
 4. Another script flips the flag. In Fort Frolic, `FirstTVScript` sets
@@ -616,16 +619,22 @@ The wiring: the keypad actor carries `Label=PlasmidStoreKeypad` and sends
 `MessageDoorKeypadUsed` with the typed code in its `Keycode` field. The door is a
 `HighRentDoor` with `Label=PlasmidStoreDoor` and `bLocked=True`.
 
-How to build it. This example needs the Bindings list, twice:
+How to build it. This example needs nested actions at two levels:
 
-1. Add `ActionDoorKeypadUsed`. It tells the keypad whether the code was right. In its
-   Bindings list, Add an entry, set `PropertyName` to `Success`, expand `Action`, pick
-   `BooleanStatement`, click `New`.
-2. In that `BooleanStatement`, set `rhs` to `7774`. In its own Bindings list, Add an entry,
-   set `PropertyName` to `lhs`, expand `Action`, pick `ActionGetMessageValue`, click `New`,
-   and set its `Property` to `Keycode`.
-3. Add the `ActionIf`. Build the same `BooleanStatement` in `testsOr`, with its own nested
-   `ActionGetMessageValue`. Put `ActionUnlockDoor` and `ActionOpenDoor` in `trueActions`.
+1. Add an entry to `Actions`. In its drop-down, under `+ Door`, pick
+   `Tell DoorKeypadControl whether keycode was successfully entered or not.`
+   (`ActionDoorKeypadUsed`). It tells the keypad whether the code was right. Set
+   `DoorKeypadControlLabel` to the keypad's Label.
+2. Click its `Success` row and click **Use Action (Off)**. In the drop-down of `Success`, under
+   `+ Logic`, pick `Boolean Statement`.
+3. In that `Boolean Statement`, set `rhs` to the code, `7774`. This is where the code of the
+   keypad goes.
+4. Click the statement's `lhs` row and click **Use Action (Off)**. In the drop-down of `lhs`,
+   under `+ Script`, pick `Get Message Value`. Set its `Property` to `Keycode`.
+5. Add a second entry to `Actions` and pick `If Statement` under `+ Script`. Build the same
+   `Boolean Statement` in `testsOr`, with its own nested `Get Message Value` in `lhs` (steps 3
+   and 4). Put `Unlock door.` (`ActionUnlockDoor`) and `Open door.` (`ActionOpenDoor`) in
+   `trueActions`, both with `DoorLabel` set to the door's Label.
 
 `ActionGetMessageValue` reads a field of the message that started the script. It works only
 in the script that received the message, not in a callee.
@@ -680,18 +689,15 @@ once per button. Row 6 waits exactly as long as the ride takes, by reading the m
 into `Seconds`. The door order is: close and lock the door you leave, send the trigger
 message, wait, then unlock and open the far door with `StayOpen=True`.
 
-How to build it. This example needs the Bindings list at three levels:
+How to build it. This example needs nested actions at three levels:
 
-1. In `testsOr` of the inner `ActionIf`, add an `OrStatement`. In its Bindings list, add two
-   entries: `PropertyName=lhs` and `PropertyName=rhs`, each with a `BooleanStatement` as the
-   nested `Action`.
-2. In each `BooleanStatement`, type the button label into `rhs`. Add one Bindings entry with
-   `PropertyName=lhs` and `ActionGetMessageValue` as the nested `Action`; set its `Property`
-   to `RA`.
-3. On the `ActionWait` of row 6, add one Bindings entry with `PropertyName=Seconds` and
-   `ActionGetProperty` as the nested `Action`; set `Object=Lift` and `Property=MoveTime`.
-4. The outer test, `lhs="MoverKeyframe"`, needs no hand-made entry. Type the name and the
-   BioShock editor records it.
+1. In `testsOr` of the inner `ActionIf`, add an `Or Statement`. On its `lhs` and on its `rhs`,
+   click **Use Action (Off)** and pick `Boolean Statement` in the drop-down.
+2. In each `Boolean Statement`, type the button label into `rhs`. On its `lhs`, click
+   **Use Action (Off)** and pick `Get Message Value`. Set its `Property` to `RA`.
+3. On the `Seconds` of the `ActionWait` of row 6, click **Use Action (Off)** and pick
+   `Get Object Property`. Set `Object=Lift` and `Property=MoveTime`.
+4. The outer test, `lhs="MoverKeyframe"`, needs no nested action. Type the variable name.
 
 **NOTE:** In Fort Frolic the mover `Lift` lists `TriggeredBy="MoveMe2"`, and no script with
 that Label exists in the map. This copy is the template; the elevator of example 10 is a
@@ -777,17 +783,16 @@ Script  Label=TrainingPlasmidFrequency  scriptMessageClass=MessagePawnDied  Trig
 The wiring: `TriggeredBy="all"` with a filter on `PawnClass`. Other scripts keep the two
 tallies up to date.
 
-How to build it. This example needs the Bindings list at every level:
+How to build it. This example needs nested actions at every level:
 
-1. In `testsOr`, add an `AndStatement`. In its Bindings list add two entries,
-   `PropertyName=lhs` and `PropertyName=rhs`, each with a `BooleanStatement` as the nested
-   `Action`.
-2. In the first `BooleanStatement`, type `global_TallyEnemiesKilled` into `lhs` and `8` into
-   `rhs`. The BioShock editor records the variable binding by itself.
-3. In the second `BooleanStatement`, type `global_TallyEnemiesPlasmided` into `lhs` and set
-   `logicOp` to `LOGICOP_LESSEQUAL`. A nested action computes its `rhs`: add a Bindings entry
-   with `PropertyName=rhs` and `ArithmeticStatement` as the nested `Action`.
-4. In the `ArithmeticStatement`, type `global_TallyEnemiesKilled` into `lhs`, set
+1. In `testsOr`, add an `And Statement`. On its `lhs` and on its `rhs`, click
+   **Use Action (Off)** and pick `Boolean Statement` in the drop-down.
+2. In the first `Boolean Statement`, type `global_TallyEnemiesKilled` into `lhs` and `8` into
+   `rhs`.
+3. In the second `Boolean Statement`, type `global_TallyEnemiesPlasmided` into `lhs` and set
+   `logicOp` to `LOGICOP_LESSEQUAL`. A nested action computes its `rhs`: click
+   **Use Action (Off)** on `rhs` and pick `Arithmetic Statement` under `+ Math`.
+4. In the `Arithmetic Statement`, type `global_TallyEnemiesKilled` into `lhs`, set
    `ArithmeticOp` to `ARITHMETICOP_DIVIDE`, and type `2` into `rhs`.
 
 `ArithmeticStatement` appears in the game's maps only as an operand inside a condition;
@@ -818,8 +823,8 @@ maps then behaves differently in one of them.
 8. Polling is `ActionLoop` with an `ActionWait` and an `ActionExitLoop`. Set
    `bIsGameCritical=False` on the loop.
 9. Variables are text. A variable in a field: type its name. A nested statement or value
-   action: add a Bindings entry with `PropertyName` set to the field and the nested action
-   in `Action`.
+   action in a field: click the field's **Use Action (Off)** button and pick the action in the
+   field's drop-down.
 10. Bracket a cinematic with level-saving off and on, and input context `NullInput` set and
     unset. Mark the rows that the game must not skip with `bIsGameCritical=True`.
 11. Scripts run only in the game. Test with Play Map. Check each action's visible result.

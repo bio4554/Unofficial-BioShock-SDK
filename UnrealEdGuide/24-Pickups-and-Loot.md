@@ -21,9 +21,8 @@ behaviour that differs from the game's own maps, and test every setup in the gam
 
 ## Which classes to place
 
-The placeable pickups are the preset classes in `ShockDesignerClasses.pkg`. In the Actor
-Class browser, use File > Open Package to load `Content\ShockDesignerClasses.pkg` from the
-content library. The weapon pickups sit at this path in the tree:
+The placeable pickups are the preset classes in `ShockDesignerClasses.pkg`. The weapon pickups
+sit at this path in the Actor Class browser:
 
 ```
 Actor
@@ -54,7 +53,8 @@ The models of the ammunition pickups are in the weapon packages of the content l
 
 ## Place a pickup
 
-1. In the Actor Class browser, select the pickup class, for example `WrenchPickup`.
+1. In the Actor Class browser, expand the path shown in "Which classes to place" and select
+   the pickup class, for example `WrenchPickup`.
 2. Right-click the floor and click **Add WrenchPickup here**.
 3. Press F4 and set the loot slot. See the next section.
 
@@ -191,7 +191,6 @@ No entry means no container: the corpse holds nothing, and a Little Sister pays 
    `AIContainerInfo` and click **New**.
 3. Set `AIType` to the spawned class, for example `Class'ShockAIClasses.SpawnedMeleeThug'`,
    `Class'ShockAIClasses.SpawnedBouncer'` or `Class'ShockAIClasses.SpawnedGatherer'`.
-   `ShockAIClasses.pkg` must be loaded for the classes to appear.
 4. Expand `LootContainer`, click its `New` row, pick `Container` and click **New**.
 5. Fill the `LootSpec` of each slot you want, with a `LootTableSpecification` or a
    `LootItemSpecification`.

@@ -71,7 +71,7 @@ before you start it again.
 | A package does not appear in a browser. | The package is not loaded. | Use the browser's File > Open and select the package from `Content\`. |
 | A browser's Open dialog does not show a package from an older SDK (`.u`, `.utx`, `.usx`). | The dialogs filter for `*.pkg`, the content library extension. | Change the file type in the dialog to "Legacy Packages" or "All Files". Rename the file to `.pkg` to put it on the search path. |
 | A package you saved from a browser is not found by maps. | The file is outside `Content\` or does not have the `.pkg` extension. Only `Content\*.pkg` is on the search path. | Move or rename the file, or save it again into `Content\` with the default `.pkg` extension. |
-| The designer classes or door classes are not in the Actor Class browser. | The content library packages are not loaded at start. | Use File > Open Package in the Actor Class browser and load `Content\ShockDesignerClasses.pkg` or `Content\Doors.pkg`. |
+| The designer classes or door classes are not in the Actor Class browser. | The content library is missing, or `EditorAutoLoadPackages` under `[Editor.EditorEngine]` in `System\BioShockSDK.ini` does not list the package. | Press Repair library in the SDK Manager, or press Repair SDK install to restore `BioShockSDK.ini`. Then start the BioShock editor again. |
 | A retail map's prefab package is not available in a new map. | The prefab packages are embedded in the retail maps, not in the content library. | Open the retail map. Prefabs are not supported in the BioShock editor in any case. |
 | A retail `_int.bsm` map does not open. | The `_int` companion maps hold voice-over data in a format the BioShock editor does not read. | Open the main map instead. |
 | The Prefab browser does nothing. | Prefabs are not supported in the BioShock editor. | Do not use prefabs. Copy and paste actors instead. |
@@ -172,7 +172,7 @@ See [14-Lighting.md](14-Lighting.md) for the lighting model.
 
 ## Spawning and gameplay systems
 
-See documents 24 to 32. None of these systems has been extensively tested on custom maps.
+See document 12 and documents 24 to 32. None of these systems has been extensively tested on custom maps.
 
 | Symptom | Cause | Correction |
 | --- | --- | --- |
@@ -182,6 +182,8 @@ See documents 24 to 32. None of these systems has been extensively tested on cus
 | A splicer spawns but never walks its patrol. | The patrol points have no links, or the spawner's patrol name differs from the `PatrolName`. | See [28-Patrols.md](28-Patrols.md). |
 | The Little Sister never comes out of the vent. | No Big Daddy in the vent's spawn zone, `Gatherer` missing from `AIArchetypeNames`, the vent registered in no zone, or the path build not run since the vent was placed. | See [29-Little-Sisters-and-Gatherer-Vents.md](29-Little-Sisters-and-Gatherer-Vents.md). |
 | The Little Sister comes out and goes back without gathering. | No corpse is registered in the zone: the `SpawnZones` list is empty or on the wrong ZoneInfo. | See [30-Corpses.md](30-Corpses.md). Read the bake log for the `whose SpawnZones list is empty` warning. |
+| A door does not open in the game. | The door is locked or broken: `bLocked` or `bBroken` is True. | Unlock it with a script, a keypad or a switch. See [12-Doors.md](12-Doors.md). |
+| After Build > Rebuild AI Paths a door no longer fits its frame. | The path build puts every door on the floor below it. | Move the frame or change the opening, not the door. See document 12. |
 | A pickup shows its prompt but nothing happens on use. | The pickup has no `LootSlot`. | See [24-Pickups-and-Loot.md](24-Pickups-and-Loot.md). |
 | A vending machine opens with nothing for sale. | `VendingTableName` is misspelled or names a table the game does not have. | See [25-Machines.md](25-Machines.md). |
 | The player's death returns to the main menu. | No Vita-Chamber is activated. | Activate one with `ActionActivateResurrectionStation`. See document 25. |
@@ -201,7 +203,7 @@ See [20-Scripting-Basics.md](20-Scripting-Basics.md) for how scripts are wired a
 | An action that reads a variable has no expected result. | The variable might not exist when the action runs. | Check that an earlier action creates the variable with `ActionVariableAssign` or `ActionVariableAssignIfNotExist`. See document 21. |
 | An action does nothing. | The Label in the action's field might match no actor. | Pick the Label from the drop-down on the field, or set the Label on the target actor. |
 | A copied actor lost its Label. | Edit > Copy does not carry the `Label` field. | Set `Label` again on the pasted actor. |
-| A condition on a variable is always false. | The variable name was typed into a field that does not accept identifiers, or the binding was lost. | Open the action's Bindings list and check that an entry names the field. See document 21. |
+| A condition on a variable is always false. | The variable does not exist when the condition runs, or the field does not show the variable's name. | Check that the field shows the variable's name and that its Use Action button reads Off. Create the variable before the condition runs. See document 21. |
 
 ## UnrealScript compiler
 

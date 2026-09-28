@@ -50,8 +50,8 @@ game's configuration; the map only names the archetype.
 
 ## Place the vent
 
-1. In the Actor Class browser, use File > Open Package to load `Content\ShockAIClasses.pkg`
-   from the content library. Load `Content\GathererVentMesh.pkg` too; it holds the vent's mesh.
+1. In the Actor Class browser, use File > Open Package to load `Content\GathererVentMesh.pkg`
+   from the content library. It holds the vent's mesh.
 2. Expand Actor > StaticMeshActor > GathererVent and select `PlacedGathererVent`.
 3. Right-click the floor at the foot of a wall and click **Add PlacedGathererVent here**.
 4. Move and rotate the vent so that it sits flush against the wall, with its front open to the
@@ -150,8 +150,7 @@ rescue choice still appears in the game; it just gives nothing.
 2. Click the `DefaultAILoot` row and click **Add**. Click the new entry's `New` row, pick
    `AIContainerInfo` and click **New**.
 3. Set `AIType` to `Class'ShockAIClasses.SpawnedGatherer'`. The entry is matched to the
-   spawned AI by class name. `ShockAIClasses.pkg` must be loaded for the class to appear in
-   the drop-down.
+   spawned AI by class name.
 4. Expand `LootContainer`, click its `New` row, pick `Container` and click **New**.
 5. Expand `LootSlots`, then `[0]`, then `LootSpec`. Click its `New` row and pick one of these:
    - `LootTableSpecification`. Set `TableName` to a gatherer table of the game's loot tables,

@@ -201,6 +201,8 @@ There are three Properties windows. All three use the same property grid.
   each element row.
 - Some values are objects that live inside the actor. They show a "New" button that
   creates the inner object. Expand the row to edit the inner object's own properties.
+  An entry of a Script's `Actions` list shows a drop-down of actions instead. See
+  [20-Scripting-Basics.md](20-Scripting-Basics.md).
 - "Reset To Defaults" at the bottom sets every property back to the class default.
 
 Ranged properties show their limits as part of the value. The grid clamps a typed value

@@ -124,8 +124,8 @@ Differences from Hammer:
 
 - The Properties window (F4) shows the properties in categories. There is no SmartEdit
   toggle. Every property is a typed field.
-- An actor has a `Tag` and an `Event` name. These are the equivalent of targetname and
-  target. The game's own trigger and script actors are not covered in this guide.
+- An actor has a `Label`. It is the equivalent of targetname. A Script lists the Labels it
+  listens to in `TriggeredBy`. See [20-Scripting-Basics.md](20-Scripting-Basics.md).
 - Lights, player starts, zone infos, path nodes and static meshes are all actors.
 
 Differences from Unreal Engine 4/5:

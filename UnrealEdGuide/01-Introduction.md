@@ -98,12 +98,12 @@ A script package goes through these steps. See [33-UCC-and-Script-Packages.md](3
 | [09-Actors-and-Properties.md](09-Actors-and-Properties.md) | Placing, moving and editing actors. |
 | [10-Static-Meshes.md](10-Static-Meshes.md) | The static mesh browser, the content library, collision. |
 | [11-Skeletal-Meshes-and-Animation.md](11-Skeletal-Meshes-and-Animation.md) | Skeletal meshes and their animations, the glTF import, placing an animated mesh. |
-| [12-Doors.md](12-Doors.md) | Not written yet. Doors, keypads and buttons. |
+| [12-Doors.md](12-Doors.md) | The game's doors, locked doors, keypads and switches, the AI path through a door. |
 | [13-Materials-and-Textures.md](13-Materials-and-Textures.md) | Textures, shaders, material classes, import. |
 | [14-Lighting.md](14-Lighting.md) | BioShock's lighting system and the lighting build. |
 | [15-Water-and-Fluids.md](15-Water-and-Fluids.md) | Water volumes and water materials. |
 | [16-Sound-and-Music.md](16-Sound-and-Music.md) | Not written yet. Sounds, music, audio diaries. |
-| [17-Visual-Effects.md](17-Visual-Effects.md) | Not written yet. Effects and effect actors. |
+| [17-Visual-Effects.md](17-Visual-Effects.md) | Effect actors, decal projectors, and the effects that fit each kind of room. |
 | [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md) | The Build menu, save, bake, deploy, Play Map. |
 | [19-Working-with-Retail-Maps.md](19-Working-with-Retail-Maps.md) | Opening, editing and re-baking the game's own maps. |
 | [20-Scripting-Basics.md](20-Scripting-Basics.md) | Script actors, messages, Labels, triggers, the Actions list, a first script. |

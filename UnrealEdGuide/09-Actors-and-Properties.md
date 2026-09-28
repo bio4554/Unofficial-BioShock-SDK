@@ -45,23 +45,28 @@ library. The table lists the packages a mapper uses.
 | Package | Location | Classes |
 | --- | --- | --- |
 | Engine | `System\Engine.u`, always loaded | Light, PlayerStart, PathNode, ZoneInfo, SkyZoneInfo, StaticMeshActor, Mover, Door, BlockingVolume, PhysicsVolume, FluidVolume, Emitter, Projector, Teleporter, Note, AntiPortalActor, CubemapProbe |
-| ShockGame | `System\ShockGame.u`, always loaded | Game objects. Examples: VendingStation, HealthStation, ResearchStation, FuseBox, SecurityStation, MovableSpotlight, AudioBeacon, PhysicalStaticMeshContainer |
+| ShockGame | `System\ShockGame.u`, always loaded | Game objects. Examples: DoorKeypadControl, MovableSpotlight, AudioBeacon, PhysicalStaticMeshContainer. Place the machines from ShockDesignerClasses. |
 | VengeanceShared | `System\VengeanceShared.u`, always loaded | ReactiveActor and the animated mesh attachment classes |
-| Scripting | `System\Scripting.u`, always loaded | Script, Trigger, TriggerRadius, ScriptableMover. Level scripting is not covered in this guide. |
-| ShockDesignerClasses | `Content\ShockDesignerClasses.pkg` | Preconfigured game objects: weapon pickups, machines, doors, decorations |
-| ShockAIClasses | `Content\ShockAIClasses.pkg` | Preconfigured enemy and AI classes. AI is not covered in this guide. |
-| Doors, AnimatedDecorClasses | `Content\Doors.pkg`, `Content\AnimatedDecorClasses.pkg` | Door and animated decoration classes |
+| Scripting | `System\Scripting.u`, always loaded | Script, Trigger, TriggerRadius, ScriptableMover. See documents 20 to 23 for level scripting. |
+| ShockDesignerClasses | `Content\ShockDesignerClasses.pkg`, always loaded | Preconfigured game objects: weapon pickups, machines, switches, decorations |
+| ShockAIClasses | `Content\ShockAIClasses.pkg`, always loaded | Preconfigured enemy and AI classes. See documents 26 to 31 for AI. |
+| Doors, AnimatedDecorClasses | `Content\Doors.pkg`, `Content\AnimatedDecorClasses.pkg`, always loaded | Door and animated decoration classes |
 
-**NOTE:** The content library packages are not loaded when the BioShock editor starts. Use File >
-Open Package in the Actor Class browser to load `Content\ShockDesignerClasses.pkg` before you
-place its classes. A retail map loads the packages it uses when you open it.
+**NOTE:** The BioShock editor loads the class packages of the content library when it starts:
+`ShockDesignerClasses`, `ShockAIClasses`, `Doors`, `AnimatedDecorClasses`, `Gen_Physics` and
+`NonPhysicalReactiveObjects`. They are listed as `EditorAutoLoadPackages` under
+`[Editor.EditorEngine]` in `System\BioShockSDK.ini`. Other content library packages, for
+example `FXClass.pkg`, are not loaded at start: use File > Open Package in the Actor Class
+browser. A retail map loads the packages it uses when you open it.
 
 **NOTE:** Prefabs are not supported in the BioShock editor. The Prefab browser and the Add Prefab
 menu items do nothing useful.
 
 ## Place an actor
 
-1. In the Actor Class browser, click the class. It becomes the current class.
+1. In the Actor Class browser, expand the tree from `Actor` down to the class and click the
+   class. It becomes the current class. See "Where the classes are" below for the path of
+   each class.
 2. In a viewport, right-click on a surface or on a static mesh at the place where you want
    the actor.
 3. Click **Add <class> here**. The menu shows the name of the current class.
@@ -82,6 +87,45 @@ places the mesh that is selected in the Static Mesh browser. See [10-Static-Mesh
 
 In an orthographic viewport, right-click on empty space also shows the Add menu. The actor
 is placed on the view plane at the click point.
+
+## Where the classes are
+
+The Actor Class browser shows the classes as a tree under `Actor`. A class sits under the class
+it is built on. Expand each level of the path to reach the class. The table gives the path of
+every class that this guide places. Where several classes share a parent, the path ends at the
+parent and the classes are one level below it.
+
+| Class | Path in the Actor Class browser | See |
+| --- | --- | --- |
+| `PlayerStart` | `Actor` > `NavigationPoint` > `SmallNavigationPoint` > `PlayerStart` | "PlayerStart" below |
+| `ZoneInfo` | `Actor` > `Info` > `ZoneInfo` | [08-Zones-and-Portals.md](08-Zones-and-Portals.md) |
+| `SkyZoneInfo` | `Actor` > `Info` > `ZoneInfo` > `SkyZoneInfo` | [08-Zones-and-Portals.md](08-Zones-and-Portals.md) |
+| `Light` | `Actor` > `Light` | [14-Lighting.md](14-Lighting.md) |
+| `CubemapProbe` | `Actor` > `CubemapProbe` | [13-Materials-and-Textures.md](13-Materials-and-Textures.md) |
+| Particle effects, `Emitter` | `Actor` > `Emitter` | [17-Visual-Effects.md](17-Visual-Effects.md) |
+| Fires and flame jets | `Actor` > `Emitter` > `DamageEmitter` | [17-Visual-Effects.md](17-Visual-Effects.md) |
+| Projected effects, `Caustic_Projector` | `Actor` > `Projector` | [15-Water-and-Fluids.md](15-Water-and-Fluids.md), [17-Visual-Effects.md](17-Visual-Effects.md) |
+| `Script` | `Actor` > `Script` | [20-Scripting-Basics.md](20-Scripting-Basics.md) |
+| `TriggerRadius` | `Actor` > `Triggers` > `Trigger` > `TriggerRadius` | [20-Scripting-Basics.md](20-Scripting-Basics.md) |
+| `PathNode` | `Actor` > `NavigationPoint` > `PathNode` | [26-AI-Paths.md](26-AI-Paths.md) |
+| `FlyingPathNode` | `Actor` > `NavigationPoint` > `PathNode` > `FlyingPathNode` | [26-AI-Paths.md](26-AI-Paths.md) |
+| `PatrolPoint` | `Actor` > `NavigationPoint` > `PathNode` > `PatrolPoint` | [28-Patrols.md](28-Patrols.md) |
+| Doors, for example `BulkheadDoors` | `Actor` > `NavigationPoint` > `Door` > `ShockDoor` | [12-Doors.md](12-Doors.md) |
+| `DoorKeypadControl` | `Actor` > `StaticMeshActor` > `DoorAttachment` > `DoorAccessControl` > `DoorKeypadControl` | [12-Doors.md](12-Doors.md) |
+| `DoorSwitch` | `Actor` > `ReactiveActor` > `NonPhysicalReactiveActor` > `Switch` > `DoorSwitch` | [12-Doors.md](12-Doors.md) |
+| Weapon pickups, for example `WrenchPickup` | `Actor` > `ReactiveActor` > `PhysicalReactiveActor` > `Pickup` > `WeaponPickups` | [24-Pickups-and-Loot.md](24-Pickups-and-Loot.md) |
+| Machines, for example `PlaceableVendingStation` | `Actor` > `ShockMachine`, then the machine's own branch | [25-Machines.md](25-Machines.md) |
+| Vita-Chamber, `ResurrectionStation` | `Actor` > `BaseResurrectionStation` > `ResurrectionStation` | [25-Machines.md](25-Machines.md) |
+| `AggressorSpawner`, `ProtectorSpawner` | `Actor` > `SpawnerBase` > `EcologyFighterSpawner` | [27-Spawning-AI.md](27-Spawning-AI.md) |
+| `SecurityCameraSpawner`, `TurretSpawner`, `SecurityBotSpawner` | `Actor` > `SpawnerBase` | [31-Security.md](31-Security.md) |
+| `PlaceableSecurityStation` | `Actor` > `ShockMachine` > `SecurityStation` > `PlaceableSecurityStation` | [31-Security.md](31-Security.md) |
+| `PlacedGathererVent` | `Actor` > `StaticMeshActor` > `GathererVent` > `PlacedGathererVent` | [29-Little-Sisters-and-Gatherer-Vents.md](29-Little-Sisters-and-Gatherer-Vents.md) |
+| Corpses, for example `AggToastyBooty` | `Actor` > `ReactiveActor` > `ReactiveAnimatedMesh` > `Booty` > `PlacedBooty` | [30-Corpses.md](30-Corpses.md) |
+| Safes, `SecurityCrate_Safe` and `SecurityCrate_WallSafe` | `Actor` > `ReactiveActor` > `ReactiveAnimatedMesh` > `AnimatedContainer` > `SecurityCrate` | [32-Hacking.md](32-Hacking.md) |
+
+Volumes such as `TriggerVolume` and `FluidVolume`, and movers such as `ScriptableMover`, are not
+placed from the Actor Class browser. Shape the builder brush, then right-click the Volume button
+or the Add Mover button in the button bar and pick the class.
 
 ## Select actors
 
@@ -303,8 +347,7 @@ not of LevelInfo. See [08-Zones-and-Portals.md](08-Zones-and-Portals.md).
 
 ## Movers
 
-A mover is a brush that moves between keyframes. Elevators, platforms and simple doors are
-movers.
+A mover is a brush that moves between keyframes. Elevators and platforms are movers.
 
 ### Create a mover
 
@@ -333,16 +376,15 @@ shows how many keys the mover uses.
 | OpeningEvent, ClosedEvent, ... | Events in the MoverEvents category. |
 | InitialState | How the mover starts: TriggerOpenTimed, BumpOpenTimed, StandOpenTimed, ConstantLoop and others. |
 
-**NOTE:** The doors in the game use the game's own door classes, which the content library
-provides. Their logic and their wiring to the game's power system are not covered in this
-guide.
+**NOTE:** The doors in the game are not movers. They use the game's own door classes from
+`Content\Doors.pkg`. See [12-Doors.md](12-Doors.md).
 
 ## PlayerStart
 
 Play Map spawns the player at a PlayerStart actor. A new map needs at least one.
 
-1. Select PlayerStart in the Actor Class browser. It is under NavigationPoint >
-   SmallNavigationPoint.
+1. In the Actor Class browser, expand `Actor` > `NavigationPoint` > `SmallNavigationPoint` and
+   select `PlayerStart`.
 2. Right-click the floor and click **Add PlayerStart here**.
 3. Rotate the actor to face the direction the player must look. The yaw is what matters.
 

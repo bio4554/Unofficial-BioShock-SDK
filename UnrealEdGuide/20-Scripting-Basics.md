@@ -125,28 +125,34 @@ node is `scriptMessageClass` plus `TriggeredBy`, and the sequence is the `Action
 This procedure places a trigger and a script that prints a line on the screen when the player walks
 into the trigger.
 
-1. In the Actor Class browser, select Trigger > TriggerRadius.
+1. In the Actor Class browser, expand `Actor` > `Triggers` > `Trigger` and select `TriggerRadius`.
 2. Right-click the floor where the player walks and click **Add TriggerRadius here**.
 3. Press F4. In the Collision category, set `CollisionRadius` to 256 and `CollisionHeight` to 128.
    The default cylinder is 40 by 40 units, smaller than the player. The game's own maps use a
    radius of 256 to 500 and a height of 100 to 200.
 4. Expand the Scripting category. Set `Label` to `HelloTrigger`. Press Enter.
-5. In the Actor Class browser, select Script.
+5. In the Actor Class browser, expand `Actor` and select `Script`.
 6. Right-click near the trigger and click **Add Script here**.
 7. Press F4. Expand the Scripting category.
 8. Set `TriggeredBy` to `HelloTrigger`. Press Enter.
 9. Click `scriptMessageClass` and pick `MessageTriggerEnter` from the drop-down.
 10. Click the `Actions` row. Click the **Add** button that appears at the right end of the row. A
-    new row `[0]` appears and opens. Its first child row reads `New`.
-11. Click the `New` row. Pick `ActionPrintClientMessage` in the drop-down, then click the **New**
-    button at the right end of the row. The row now shows the action's fields.
+    new empty row `[0]` appears and is selected.
+11. Click the arrow at the right end of the `[0]` value. The action drop-down opens. Under
+    `+ Other`, pick `Print to HUD`. The action's fields appear under the row.
 12. Set `MessageText` to `Hello from HelloTrigger`. Press Enter. The `[0]` row now reads
     `Print 'Hello from HelloTrigger' to the HUD.`
-13. Save the map. Run Build > Play Level (Ctrl+P).
-14. In the game, walk into the trigger. The text prints on the screen.
+13. Set `MessageType` to `Important`. Press Enter.
+14. Save the map. Run Build > Play Level (Ctrl+P).
+15. In the game, walk into the trigger. The text appears in the message list at the right of the
+    screen.
 
 The screen message confirms that the action ran. The Script needs no `Label` of its own for this example.
 Set a `Label` when another script must start it, stop it or change its `enabled` switch.
+
+**NOTE:** `ActionPrintClientMessage` shows its text only when `MessageType` has a value. With an
+empty `MessageType`, or with `Debug` or `Event`, the game shows nothing. Use `Important`, the type
+that the game uses for item pickup messages.
 
 If nothing prints, see "Testing a script" below.
 
@@ -174,7 +180,7 @@ ScriptableMover.
 ### TriggerRadius
 
 A TriggerRadius is a cylinder. It sends `MessageTriggerEnter` when an actor enters the cylinder and
-`MessageTriggerExit` when the actor leaves. Place it from the Actor Class browser under Trigger. It
+`MessageTriggerExit` when the actor leaves. Place it from the Actor Class browser: `Actor` > `Triggers` > `Trigger` > `TriggerRadius`. It
 draws as a trigger sprite and is invisible in the game. Its collision cylinder is in the Collision
 category. Its own settings are in a category named `None`.
 
@@ -353,8 +359,8 @@ ShockAI package: `MessageAISpawned`, `MessageAIAttackingTarget`, `MessageAIRecog
 `MessageAIWeaponFired`, `MessageSecurityAlarmStarted`, `MessageSecurityAlarmStopped`,
 `MessageGathererEnteredVent`, `MessageGathererExitedVent`, `MessageGathererSaved`,
 `MessageGathererScoopedUp`, `MessageGathererStunned`, `MessagePlayerHitGathererVent`,
-`MessageAssassinTeleportedOut`. Every field of these can be filtered. AI setup is not covered in
-this guide.
+`MessageAssassinTeleportedOut`. Every field of these can be filtered. For AI setup, see
+[27-Spawning-AI.md](27-Spawning-AI.md).
 
 **NOTE:** The drop-down also lists the abstract base classes `Message`, `MessageMover`,
 `MessageTriggerVolume` and `MessageSomethingDoneToItem`. `Message` is useful as the catch-all
@@ -392,15 +398,24 @@ own maps is to set `TriggerOnlyByLabel` to `Player` on the volume itself. Both w
 The Actions list uses the standard array controls of the Properties window. The buttons appear on
 the right end of a row when you click that row.
 
-| Row | Buttons | Result |
+| Row | Control | Result |
 | --- | --- | --- |
-| `Actions` | **Add** | Appends an empty entry, opens it and selects its `New` row. |
+| `Actions` | **Add** | Appends an empty entry and selects it. |
 | `Actions` | **Empty** | Removes every entry. No confirmation. |
+| `[i]`, an entry | Action drop-down | Puts the picked action in the entry. See below. |
 | `[i]`, an entry | **Insert** | Inserts an empty entry before this one. |
 | `[i]`, an entry | **Delete** | Removes this entry. No confirmation. |
-| `[i]`, an entry | **Clear** | Sets the entry to `None`. The row shows the `New` line again. The old action stays in the map file but is not run. |
+| `[i]`, an entry | **Clear** | Sets the entry to `None`. The old action stays in the map file but is not run. |
 | `[i]`, an entry | **...** | Does nothing for actions. |
-| `New`, inside an empty entry | **New** | Creates the action of the class picked in the drop-down. |
+
+The action drop-down opens from the arrow at the right end of the entry's value. It lists the
+actions by name, for example `Print to HUD` or `Wait n seconds`, under category headings such as
+`+ Door`, `+ Script` and `+ Variable`. Categories and names are in alphabetical order. The table
+"Action names in the drop-down" in [22-Scripting-Action-Reference.md](22-Scripting-Action-Reference.md) gives the
+class name for each one. Pick a name to put that action in the entry. A heading does nothing.
+
+**CAUTION:** Picking another action for an entry that has one replaces the action. The settings
+of the old action are lost.
 
 The entry rows show the action as a sentence in the value column. The sentence updates as soon as
 you change a field. Click the plus sign, or double-click the row, to expand an action into its
@@ -413,8 +428,9 @@ Rows that every action has:
   short. `ActionWait`, `ActionPlayEffect`, `ActionCinematicFadeView` and
   `ActionPrintClientMessage` default to False. See
   [22-Scripting-Action-Reference.md](22-Scripting-Action-Reference.md).
-- A `Bindings` section at the end, an array named `resolveInfoList`. It feeds a field from a
-  variable or from a nested action. A script that uses only typed values needs no bindings. See
+- On most fields, a **Use Action (Off)** button at the right end of the row when you click it.
+  A field can take its value from a variable or from a nested action instead of a typed value.
+  A script that uses only typed values does not need this. See
   [21-Scripting-Logic-and-Variables.md](21-Scripting-Logic-and-Variables.md).
 
 Fields whose name ends in `Label`, such as `ActorLabel`, `DoorLabel`, `AILabel` and
@@ -457,13 +473,15 @@ This requires custom code and is an experimental workaround. The SDK does not pr
 
 1. Add a temporary `ActionPrintClientMessage` at the start of the action list.
 2. Set `MessageText` to a unique message, for example `LobbyScript started`.
-3. Add another message after the action that you want to test.
-4. Set its `MessageText` to a different message, for example `LobbyScript reached step 2`.
-5. Save the map.
-6. Run Build > Play Level (Ctrl+P). See [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md).
-7. Activate the trigger in the game.
-8. Check the screen messages and the action's result, for example whether the target door opens.
-9. Remove the temporary messages after the test.
+3. Set `MessageType` to `Important`.
+4. Add another message after the action that you want to test.
+5. Set its `MessageText` to a different message, for example `LobbyScript reached step 2`.
+6. Set its `MessageType` to `Important`.
+7. Save the map.
+8. Run Build > Play Level (Ctrl+P). See [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md).
+9. Activate the trigger in the game.
+10. Check the screen messages and the action's result, for example whether the target door opens.
+11. Remove the temporary messages after the test.
 
 First test that screen messages are visible in your map. You can also use an action with a known visible result.
 For example, use a temporary action that opens a test door.
@@ -475,6 +493,7 @@ If no visible result occurs, check the possible causes below.
 
 | Mistake | Symptom | Correction |
 | --- | --- | --- |
+| `MessageType` is empty on `ActionPrintClientMessage` | No text appears, but the other actions of the Script run. | Set `MessageType` to `Important`. |
 | `TriggeredBy` is empty | The trigger does not start the Script. | Type the sender's Label. |
 | Label typo | The trigger does not start the Script. | Compare the trigger's `Label` and the Script's `TriggeredBy` letter by letter. Case does not matter; spelling does. |
 | Wrong message class | The trigger does not start the Script. | For a TriggerRadius use `MessageTriggerEnter`; for a TriggerVolume use `MessageTriggerVolumeEnter`. See the table above. |

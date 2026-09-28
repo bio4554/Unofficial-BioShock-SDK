@@ -71,15 +71,13 @@ spawning manager has no security system.
 
 ## Place a security camera
 
-1. In the Actor Class browser, use File > Open Package to load `Content\ShockAIClasses.pkg`
-   from the content library. It holds the camera classes.
-2. Expand Actor > SpawnerBase and select `SecurityCameraSpawner`.
-3. Right-click the ceiling, or the wall for a wall camera, and click **Add
+1. In the Actor Class browser, expand `Actor` > `SpawnerBase` and select `SecurityCameraSpawner`.
+2. Right-click the ceiling, or the wall for a wall camera, and click **Add
    SecurityCameraSpawner here**.
-4. Rotate the spawner so that it faces the direction the camera watches when nothing is
+3. Rotate the spawner so that it faces the direction the camera watches when nothing is
    in view. The spawner's rotation is the camera's rest direction. The yaw limits and the
    panning limits below are measured from it.
-5. Press F4 and set the properties in the table below.
+4. Press F4 and set the properties in the table below.
 
 | Property | Category | Meaning |
 | --- | --- | --- |
@@ -111,12 +109,11 @@ appears in the game, where the spawner creates the camera.
 
 A turret is a free-standing pawn on a wheeled base. It needs no mount.
 
-1. Load `Content\ShockAIClasses.pkg` as for the camera.
-2. Expand Actor > SpawnerBase and select `TurretSpawner`.
-3. Right-click the floor and click **Add TurretSpawner here**.
-4. Rotate the spawner so that it faces the direction the turret watches when it has no
+1. In the Actor Class browser, expand `Actor` > `SpawnerBase` and select `TurretSpawner`.
+2. Right-click the floor and click **Add TurretSpawner here**.
+3. Rotate the spawner so that it faces the direction the turret watches when it has no
    target. The spawner's rotation is the turret's standby direction.
-5. Press F4 and set the properties in the table below.
+4. Press F4 and set the properties in the table below.
 
 | Property | Category | Meaning |
 | --- | --- | --- |
@@ -159,11 +156,10 @@ dormant bot that a script gives to the player, or an ally.
 creates them at a navigation point, and they need no spawner at all. See "The flight
 network for bots".
 
-1. Load `Content\ShockAIClasses.pkg` as for the camera.
-2. Expand Actor > SpawnerBase and select `SecurityBotSpawner`.
-3. Right-click the floor below the place where the bot appears and click **Add
+1. In the Actor Class browser, expand `Actor` > `SpawnerBase` and select `SecurityBotSpawner`.
+2. Right-click the floor below the place where the bot appears and click **Add
    SecurityBotSpawner here**.
-4. Press F4 and set the properties in the table below.
+3. Press F4 and set the properties in the table below.
 
 | Property | Category | Meaning |
 | --- | --- | --- |
@@ -187,14 +183,12 @@ The Bot Shutdown Panel is the machine that stops an alarm. It is the class
 `PlaceableSecurityStation` in `ShockDesignerClasses.pkg`, a machine like the ones of
 [25-Machines.md](25-Machines.md).
 
-1. In the Actor Class browser, use File > Open Package to load
-   `Content\ShockDesignerClasses.pkg` from the content library.
-2. Expand the tree down to ShockMachine > SecurityStation and select
-   `PlaceableSecurityStation`. The `ShockGame` class `SecurityStation` above it cannot be
-   placed.
-3. Right-click the floor at the foot of a wall and click **Add PlaceableSecurityStation
+1. In the Actor Class browser, expand `Actor` > `ShockMachine` > `SecurityStation` and
+   select `PlaceableSecurityStation`. The `ShockGame` class `SecurityStation` above it cannot
+   be placed.
+2. Right-click the floor at the foot of a wall and click **Add PlaceableSecurityStation
    here**.
-4. Rotate the panel so that its front faces the room. There is nothing to set.
+3. Rotate the panel so that its front faces the room. There is nothing to set.
 
 The security manager finds every panel in the map by its class when the map starts. There is
 nothing to link. What the panel does:

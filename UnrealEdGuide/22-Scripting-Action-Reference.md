@@ -16,8 +16,8 @@ every game-system action once.
 
 - You know how to place a Script actor, fill its `Actions` list and start it from a trigger. See
   [20-Scripting-Basics.md](20-Scripting-Basics.md).
-- You know how to bind a field of an action to a variable or to a nested action (the Bindings
-  section of an action). See
+- You know how to fill a field of an action from a variable or from a nested action (the Use
+  Action button). See
   [21-Scripting-Logic-and-Variables.md](21-Scripting-Logic-and-Variables.md).
 - You know the Properties window. See [09-Actors-and-Properties.md](09-Actors-and-Properties.md).
 - Scripts do not run inside the BioShock editor. Test with Play Map and check visible results.
@@ -36,19 +36,18 @@ shown in the Actions row`.
   enum, list. A field whose name ends in `Label` is always a name; its type is not repeated.
 - **Waits** means the script pauses at this action until the action completes. All other actions
   finish at once.
-- **Returns** means the action produces a value (yes/no, a number or a name) for a binding on
-  another action's field. An example is the `lhs` of a `BooleanStatement` (document 21).
+- **Returns** means the action produces a value (yes/no, a number or a name). Use it as a nested
+  action in another action's field. An example is the `lhs` of a `BooleanStatement` (document
+  21).
 - **Must exist** means the game stops with an error dialog when the named actor is not in the map.
   Other actions can continue without a visible error or do nothing.
 - **Row** is the sentence template; `<Field>` stands for the field's value. A field bound to a
   variable or a nested action shows the variable's name or the nested sentence instead.
 
-The action drop-down groups actions by category. The categories are Door, Quests, Facts, Training,
-Machines, Inventory, Container, Plasmids, Player, HUD and Input. They continue with Level, Actor,
-Pawn, AI, Animation, Environment, Volumes, Lights, AudioVisual, Security and others. The class
-name may show with a prefix, for example
-`ShockGame.ActionOpenDoor` or `ShockAI.ActionSpawnAI`. The prefix is not part of the name you look
-for here.
+This document names each action by its class name, for example `ActionOpenDoor`. The action
+drop-down shows a different name, for example `Open door.`, under a category heading, for example
+`+ Door`. The table "Action names in the drop-down" at the end of this document gives the
+drop-down name and the category of every action.
 
 ## How targets are named
 
@@ -88,7 +87,8 @@ A door is a `ShockDoor` actor (the game's own maps use subclasses such as `Eleva
 `HighRentDoor`). A door has its own open, close, lock and broken logic; the actions below tell the
 door what to do and the door animates itself. In the game's own maps a door starts with
 `bLocked=True` on the actor and a script unlocks it. A keypad or a button that controls a door is a
-separate control actor (`DoorKeypadControl`, `DoorButtonControl`). A lift or any other
+separate control actor (`DoorKeypadControl`, `DoorButtonControl`). The game's own maps use a
+`DoorSwitch` and a script as the button. See [12-Doors.md](12-Doors.md). A lift or any other
 `ScriptableMover` is **not** a door: drive it with `ActionSendTriggerMessage` (document 21).
 
 **`ActionOpenDoor`** — Opens every door with the Label. Fields: `DoorLabel`, `StayOpen` (bool, off;
@@ -182,7 +182,9 @@ is a Label. When the level label is empty, the action uses the current level. Fi
 
 **`ActionHasQuestBeenCompleted`** — Returns yes/no: the quest is completed. Row: `Get the number of
 completed objectives for quest '<QuestName>'.` **NOTE:** The row and the drop-down name of this
-action are the same as the next one. The action itself returns yes/no for completion.
+action are the same as the next one. The drop-down adds the class name to tell them apart:
+`Get the number of completed objectives for a quest. (ActionHasQuestBeenCompleted)`. The action
+itself returns yes/no for completion.
 
 **`ActionGetNumQuestObjectivesCompleted`** — Returns a number: how many objectives of the quest are
 complete. Row: `Get the number of completed objectives for quest '<QuestName>'.`
@@ -1033,6 +1035,268 @@ Known limits:
   dialog. Other failures can have no visible error. Use temporary test actions to check execution.
 - A class drop-down lists every loaded class of the right kind, including abstract ones, which
   you cannot use. Content classes appear only after you load their package in a browser.
+
+## Action names in the drop-down
+
+The action drop-down of an `Actions` entry lists every action under its category heading, in
+this order. The drop-down of a nested list lists only the actions that fit it, for example only
+statements in `testsOr`. The drop-down of a field with **Use Action (On)** lists only the actions
+that can return a value for the field. The training actions `TrainingConcept`,
+`TrainingCondition` and `TrainingMessageTrigger` appear only in the places described in
+"Training messages and concepts".
+
+| Category | Drop-down name | Class |
+| --- | --- | --- |
+| Actor | `Apply Constant Force` | `ActionApplyConstantForce` |
+| Actor | `Apply Impulse` | `ActionApplyImpulse` |
+| Actor | `Calculate Distance` | `ActionCalcDistance` |
+| Actor | `Change a material on an actor` | `ActionChangeSkinAtIndex` |
+| Actor | `Change a skin to photo on a mesh actor` | `ActionChangeSkinToPhoto` |
+| Actor | `Change a StaticMesh on an actor` | `ActionChangeStaticMesh` |
+| Actor | `Change Collision Properties` | `ActionChangeCollision` |
+| Actor | `Change Resistance Set` | `ActionChangeResistanceSet` |
+| Actor | `Change the label of an actor` | `ActionSetActorLabel` |
+| Actor | `Change the rate of a playing animation on a mesh actor` | `ActionChangeAnimationRate` |
+| Actor | `Deal Damage` | `ActionDealDamage` |
+| Actor | `Deal Damage in a radius` | `ActionDealDamageInRadius` |
+| Actor | `Destroy Actor` | `ActionDestroyActor` |
+| Actor | `Get Object Property` | `ActionGetProperty` |
+| Actor | `Hide or UnHide an actor` | `ActionHideOrShowActor` |
+| Actor | `Make a ReactiveActor execute its TriggeredReactions` | `ActionTriggerReactiveActor` |
+| Actor | `Makes a pawn's bots  attack another pawn.` | `ActionMakeBotsAttack` |
+| Actor | `Makes a pawn's controllables attack another pawn.` | `ActionMakeControllablesAttack` |
+| Actor | `Play an animation on a mesh actor` | `ActionPlayAnimation` |
+| Actor | `Set bCorpseCanBeRemoved for AI` | `ActionSetCorpseCanBeRemoved` |
+| Actor | `Set Object Property` | `ActionSetProperty` |
+| Actor | `Spawn a Pickup` | `ActionSpawnPickup` |
+| Actor | `Spawn a ReactiveActor` | `ActionSpawnReactiveActor` |
+| Actor | `Teleport Pawn.` | `ActionTeleportPawnToLocation` |
+| Actor | `Wait for actor to fall and land` | `ActionWaitUntilActorHasLanded` |
+| AI | `AIs Attack Target` | `ActionAttackTarget` |
+| AI | `Assign Booty to Gatherer` | `ActionAssignNextGathererBooty` |
+| AI | `Assign Gatherer Label to the Protector's next spawned Gatherer` | `ActionAssignNextGathererLabel` |
+| AI | `Assign the next spawn location for Security Bot(s)` | `ActionAssignNextSecurityBotSpawnLocation` |
+| AI | `Assign Vent to Protector` | `ActionAssignNextProtectorVent` |
+| AI | `Change the accuracy on an AI's ranged weapon` | `ActionSetAIRangedWeaponAccuracy` |
+| AI | `Change the wait distance on a PEG` | `ActionChangePEGWaitDistance` |
+| AI | `Clear Damage States on an AI` | `ActionClearAIDamageStates` |
+| AI | `Destroy a number of AIs at the same time` | `ActionDestroyAIs` |
+| AI | `Enable or disable reactions from an AI` | `ActionToggleAIReactions` |
+| AI | `Fadeout and Destroy an AI` | `ActionSetCorpseFadeoutTime` |
+| AI | `Force Gatherer Interactable` | `ActionForceGathererInteractable` |
+| AI | `Gatherer crawls through a door` | `ActionGathererCrawlThroughDoor` |
+| AI | `Get the number of AIs in a particular spawn zone.` | `ActionGetNumAIsInSpawnZone` |
+| AI | `Grenadiers Suicide Specially` | `ActionSetGrenadierSuicideState` |
+| AI | `Make a Pawn invincible` | `ActionSetPawnInvincibility` |
+| AI | `Make an AI go into ragdoll` | `ActionRagdoll` |
+| AI | `Make an AI vulnerable` | `ActionSetAIVulnerability` |
+| AI | `Make Health Station Usable or Unusable By AIs` | `ActionSetHealthStationUsableByAIs` |
+| AI | `Manipulate Repopulation of a SpawnZone` | `ActionManipulateSpawnZoneRepopulation` |
+| AI | `Mute or UnMute an AI` | `ActionMuteAI` |
+| AI | `Play a SpeechEvent on an AI` | `ActionAISpeech` |
+| AI | `Post an AI event notification.` | `ActionPostAINotificationEvent` |
+| AI | `Post Gather Goal` | `ActionPostGatherGoal` |
+| AI | `Post Movement Goal` | `ActionPostMovementGoal` |
+| AI | `Remove Goal` | `ActionRemoveGoal` |
+| AI | `Reorient a turret.` | `ActionReorientTurret` |
+| AI | `Reset a Protector's Attack Targets` | `ActionResetProtectorAttackTargets` |
+| AI | `Set a AI to use Normal LOD for an amount of time` | `ActionSetAINormalLODOverrideTime` |
+| AI | `Set a particular AI to be a particular AI state` | `ActionSetAIState` |
+| AI | `Set a Patrol on an Aggressor` | `ActionSetAIPatrol` |
+| AI | `Set an AI's locomotion keyword` | `ActionModifyLocomotionKeyword` |
+| AI | `Set Collision Avoidance Status` | `ActionSetCollisionAvoidance` |
+| AI | `Set GathererVent bPlayerCanSpawn` | `ActionSetGathererVentPlayerCanSpawn` |
+| AI | `Set Spawner Repopulation State` | `ActionSetSpawnerRepopulationState` |
+| AI | `Set the next panic point for a Gatherer` | `ActionSetNextGathererPanicPoint` |
+| AI | `Set the next teleport in run destination for an Assassin` | `ActionSetNextAssassinTeleportInRunDestination` |
+| AI | `Set the next teleport point for an Assassin` | `ActionSetNextAssassinTeleportPoint` |
+| AI | `Spawn a linked Gatherer and Protector` | `ActionSpawnLinkedGathererAndProtector` |
+| AI | `Spawn a player escorted gatherer` | `ActionSpawnPlayerEscortedGatherer` |
+| AI | `Spawn a Security Bot` | `ActionSpawnSecurityBot` |
+| AI | `Spawn a Turret` | `ActionSpawnTurret` |
+| AI | `Spawn AI` | `ActionSpawnAI` |
+| AI | `Start a Security Alarm` | `ActionStartSecurityAlarm` |
+| AI | `Start AI Head Tracking` | `ActionStartAIHeadTracking` |
+| AI | `Stop a Security Alarm` | `ActionStopSecurityAlarm` |
+| AI | `Stop AI Head Tracking` | `ActionStopAIHeadTracking` |
+| AI | `Teleport now Assassin!` | `ActionAssassinTeleport` |
+| AI | `Tell AI To Continue` | `ActionTellAIToContinue` |
+| AI | `Tell AI to send weapon fire message` | `ActionTellAIToSendWeaponFireMessage` |
+| AI | `Tell AI To Wait` | `ActionTellAIToWait` |
+| AI | `Tells a grenadier to use its live grenade attack` | `ActionGrenadierUseLiveGrenadeWeapon` |
+| AI | `Toggle AI Attachments Visibility` | `ActionToggleAIAttachmentVisibility` |
+| AI | `Toggle AI's Weapon Visibility` | `ActionToggleAIWeaponVisibility` |
+| AI | `Toggle whether a Ceiling Crawler uses its ranged attack` | `ActionToggleCeilingCrawlerRangedAttack` |
+| AI | `Toggle whether an AI can attack or not` | `ActionToggleAIAttacking` |
+| AI | `Tweak AI Hearing` | `ActionTweakAIHearing` |
+| AI | `Tweak AI Vision` | `ActionTweakAIVision` |
+| AI | `Wait For Goal` | `ActionWaitForGoal` |
+| Animation | `Attach an attachment to the Player's Hands.` | `ActionApplyScriptedHandAttachment` |
+| Animation | `Play an animation on the player's hands` | `ActionPlayScriptedHandAnimation` |
+| Animation | `Remove an existing scripted attachment from the Player's Hands.` | `ActionRemoveScriptedHandAttachment` |
+| Animation | `Start a scripted hand animation sequence.` | `ActionStartScriptedHandAnimationSequence` |
+| Animation | `Stop a scripted hand animation sequence.` | `ActionStopScriptedHandAnimationSequence` |
+| AudioVisual | `Add/Remove an Effects System Context` | `ActionSetEffectsSystemContext` |
+| AudioVisual | `Control plant` | `ActionControlPlant` |
+| AudioVisual | `Enable or disable sound propagation` | `ActionEnableOrDisableSoundPropagation` |
+| AudioVisual | `Fade Volume Override.` | `ActionFadeVolumeOverride` |
+| AudioVisual | `Play an audio effect event and wait for it to start playing.` | `ActionPlayEffectAndWaitForStart` |
+| AudioVisual | `Play Effect` | `ActionPlayEffect` |
+| AudioVisual | `Set MaterialSwitch Index` | `ActionSetMaterialSwitchIndex` |
+| AudioVisual | `Stop Effect` | `ActionStopEffect` |
+| AudioVisual | `Trigger Materials` | `ActionTriggerMaterials` |
+| AudioVisual | `Wait for QuestLog audio to finish` | `ActionWaitForQuestLogToFinish` |
+| AudioVisual | `Wait for scripted vo to start.` | `ActionWaitForCriticalMessageStart` |
+| Cinematic | `Cinematic Mode: Enter` | `ActionCinematicEnter` |
+| Cinematic | `Cinematic Mode: Exit` | `ActionCinematicExit` |
+| Cinematic | `Fade View` | `ActionCinematicFadeView` |
+| Container | `Places an item into a container at a specified slot.` | `ActionPlaceItemInContainerSlot` |
+| Container | `Places an item into a container.` | `ActionPlaceItemInContainer` |
+| Container | `Remove all items from a container.` | `ActionClearContainer` |
+| Container | `Removes a specified number of items from the specified slot.` | `ActionRemoveItemFromContainerSlot` |
+| Container | `Removes a specified number of items of type ItemClass from the container.` | `ActionRemoveItemFromContainer` |
+| Container | `Tell KeypadContainer whether keycode was successfully entered or not.` | `ActionKeypadContainerUsed` |
+| Debug | `Run a console command. DEBUG PURPOSES ONLY.` | `ActionRunConsoleCommand` |
+| Default Category | `Initiate Damage.` | `ActionInitiateDamage` |
+| Difficulty | `Enable or disable adaptive difficulty` | `ActionDisableOrEnableAdaptiveDifficulty` |
+| DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING | `PLAY the HUD` | `ActionPlayHUD` |
+| DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING | `STOP the HUD` | `ActionStopHUD` |
+| Door | `Close door.` | `ActionCloseDoor` |
+| Door | `Get whether the door is idle.` | `ActionGetIsDoorIdle` |
+| Door | `Lock door.` | `ActionLockDoor` |
+| Door | `Open door using a button that controls it.` | `ActionOpenDoorUsingButton` |
+| Door | `Open door.` | `ActionOpenDoor` |
+| Door | `Set door broken state` | `ActionSetDoorBrokenState` |
+| Door | `Tell DoorKeypadControl whether keycode was successfully entered or not.` | `ActionDoorKeypadUsed` |
+| Door | `Unlock door.` | `ActionUnlockDoor` |
+| Environment | `Change pressure in a region` | `ActionChangePressure` |
+| Facts | `Assert a Fact` | `ActionAssertFact` |
+| Facts | `Fact assertion count since last retract` | `ActionFactTimesAsserted` |
+| Facts | `Retract a Fact` | `ActionRetractFact` |
+| Facts | `Test if a Fact is true` | `ActionTestFact` |
+| Facts | `Time since the fact was last asserted` | `ActionFactDuration` |
+| Facts | `Total duration that a fact has been asserted to be true` | `ActionFactTotalDuration` |
+| Hacking | `Evaluate difficulty of a hack expressed in number of credits to override` | `ActionEvaluateHack` |
+| HUD | `Display a Map UI HUD Region description on the HUD` | `ActionDisplayMapHUDRegion` |
+| HUD | `Hide Needle HUD Element` | `HideNeedleElement` |
+| HUD | `Show Needle HUD Element` | `ShowNeedleElement` |
+| HUD | `Show or hide the HUD` | `ActionSetHUDDisplayState` |
+| Input | `(DEPRECATED) Set the default input context.` | `ActionSetDefaultInputContext` |
+| Input | `Set or Unset the input context.` | `ActionSetOrUnsetInputContext` |
+| Inventory | `Filter a non-placed (i.e., non-LootItemSpecification-acquired) item class during loot rolling` | `ActionFilterItem` |
+| Inventory | `Get Number of Items in a Container` | `ActionGetNumItemsInContainer` |
+| Inventory | `Get Number of Items in Inventory` | `ActionGetNumItemsInPlayersInventory` |
+| Inventory | `Give Items to the Player` | `ActionGiveItemsToPlayer` |
+| Inventory | `Remove Items from the Player` | `ActionRemoveItemsFromPlayer` |
+| Level | `Allow bathysphere travel to a new map.` | `ActionUnlockBathysphereDestination` |
+| Level | `Change Level` | `ActionChangeLevel` |
+| Level | `Enable or disable user-initiated savegames.` | `ActionEnableOrDisableLevelSaving` |
+| Level | `Get Level's Label` | `ActionGetLevelLabel` |
+| Level | `Get whether level is in a state where it can be transitioned.` | `ActionCanChangeLevel` |
+| Level | `Open bathysphere travel UI` | `ActionShowBathysphereUI` |
+| Level | `Set whether the level is in a state where it can not be transitioned due to scripting.` | `ActionEnableOrDisableLevelSwitching` |
+| Lights | `Set Light Properties` | `ActionSetLightProperties` |
+| Lights | `Sets a spotlight to track an actor.` | `ActionSetMovableSpotlightTarget` |
+| Lights | `Turn a spotlight on or off.` | `ActionSetMovableSpotlightState` |
+| Logic | `And Statement` | `AndStatement` |
+| Logic | `Boolean Statement` | `BooleanStatement` |
+| Logic | `Not Statement` | `NotStatement` |
+| Logic | `Or Statement` | `OrStatement` |
+| Logic | `Truth Statement` | `TruthStatement` |
+| Machines | `Activate Resurrection Station.` | `ActionActivateResurrectionStation` |
+| Machines | `Enable or Disable a Machine.` | `ActionDisableOrEnableMachine` |
+| Machines | `Enable or Disable a Resurrection Station.` | `ActionDisableOrEnableResurrectionStation` |
+| Math | `Arithmetic Statement` | `ArithmeticStatement` |
+| Mods | `Get a stat modification.` | `ActionModifyStat` |
+| Other | `Autosave` | `ActionAutoSave` |
+| Other | `Award Achievement` | `ActionAwardAchievement` |
+| Other | `Display On-screen Debug Message` | `ActionDisplayOnScreenDebugMessage` |
+| Other | `End the game` | `ActionEndGame` |
+| Other | `Log` | `ActionLog` |
+| Other | `Open Menu` | `ActionOpenMenu` |
+| Other | `Play a Movie` | `ActionPlayMovie` |
+| Other | `Print to HUD` | `ActionPrintClientMessage` |
+| Other | `Return to main menu` | `ActionReturnToMainMenu` |
+| Other | `Script Note` | `ActionScriptNote` |
+| Pawn | `Get the health of a pawn.` | `ActionGetPawnHealth` |
+| Physics | `Attaches collision damage listener to actor` | `ActionAttachCollisionDamageListener` |
+| Physics | `Enable or Disable HavokForceActor` | `ActionEnableOrDisableHavokForceActor` |
+| Physics | `Enable/Disable Pawn Physics` | `ActionChangePawnPhysics` |
+| Physics | `Freeze Actor` | `ActionFreezeHavokActor` |
+| Physics | `Trigger HavokForceActor` | `ActionTriggerHavokForceActor` |
+| Plasmids | `Equip a Plasmids.` | `ActionEquipPlasmid` |
+| Plasmids | `Get the number of plasmids available to the player.` | `ActionGetNumAvailablePlasmids` |
+| Plasmids | `Get the number of plasmids equipped by the player.` | `ActionGetNumEquippedPlasmids` |
+| Plasmids | `Lock or unlock a plasmid track slot.` | `ActionSetPlasmidSlotLockedState` |
+| Plasmids | `Remove a Plasmids.` | `ActionRemoveAvailablePlasmid` |
+| Plasmids | `Unequip all Plasmids.` | `ActionUnEquipAllPlasmids` |
+| Player | `Disable player movement.` | `ActionDisablePlayerMovement` |
+| Player | `Drops object held with telekinesis` | `ActionTelekinesisDropObject` |
+| Player | `Enable Bathysphere Mode.` | `ActionEnableBathysphereModeForPlayer` |
+| Player | `Force Player Crouch` | `ActionForcePlayerCrouch` |
+| Player | `Force Player Move` | `ActionForcePlayerMove` |
+| Player | `Get player's MapUI or MapHUD region` | `ActionGetPlayerMapRegion` |
+| Player | `Make player invincible (god mode)` | `ActionSetPlayerInvincibility` |
+| Quests | `Change Quest's ArrowActor and ArrowActorLevelLabel` | `ActionChangeQuestArrowActor` |
+| Quests | `Complete Quest Objective.` | `ActionCompleteQuestObjective` |
+| Quests | `Complete Quest.` | `ActionCompleteQuest` |
+| Quests | `Fail Quest.` | `ActionFailQuest` |
+| Quests | `Get the number of completed objectives for a quest.` | `ActionGetNumQuestObjectivesCompleted` |
+| Quests | `Get the number of completed objectives for a quest.` | `ActionHasQuestBeenCompleted` |
+| Quests | `Initiate Quest.` | `ActionInitiateQuest` |
+| Quests | `Replace Quest.` | `ActionReplaceQuest` |
+| Quests | `Set Quest Hint.` | `actionSetQuestHint` |
+| Quests | `Test if a quest has been assigned.` | `ActionHasQuestBeenAssigned` |
+| Quests | `Toggle Quest Visiblity.` | `ActionToggleQuestVisibility` |
+| Quests | `Un-Complete Quest Objective.` | `ActionUnCompleteQuestObjective` |
+| ReactiveActor | `Control a ReactiveAnimatedMesh's ScriptedSequence` | `ActionControlScriptedSequence` |
+| Research | `Get current research level for a research track.` | `ActionGetResearchLevel` |
+| Script | `Blocking Execute Script` | `ActionBlockingExecuteScript` |
+| Script | `Exit Loop` | `ActionExitLoop` |
+| Script | `Exit Script` | `ActionExitScript` |
+| Script | `For Statement` | `ActionFor` |
+| Script | `Get Message Value` | `ActionGetMessageValue` |
+| Script | `If Statement` | `ActionIf` |
+| Script | `Loop Statement` | `ActionLoop` |
+| Script | `Non-blocking Execute Script` | `ActionNonBlockingExecuteScript` |
+| Script | `Send Trigger Message` | `ActionSendTriggerMessage` |
+| Script | `Start Timer` | `ActionStartTimer` |
+| Script | `Stop Timer` | `ActionStopTimer` |
+| Script | `Wait n seconds` | `ActionWait` |
+| Security | `Activate a security bot.` | `ActionActivateSecurityBot` |
+| Security | `Get whether the security alarm is on.` | `ActionIsSecurityAlarmOn` |
+| Security | `Hack or Unhack Turrets` | `ActionHackTurret` |
+| Security | `Hack Security System` | `ActionHackSecuritySystem` |
+| Security | `Set the spotlight state of a security camera.` | `ActionToggleSecurityCameraSpotlight` |
+| Security | `Un-hack Security System` | `ActionUnHackSecuritySystem` |
+| Training | `A Concept that requires training` | `TrainingConcept` |
+| Training | `A condition that affect knowledge of a concept` | `TrainingCondition` |
+| Training | `Disable or enable a concept` | `ActionDisableOrEnableConcept` |
+| Training | `Enable or disable all non-interrupt training messages from being displayed.` | `ActionEnableOrDisableTrainingMessages` |
+| Training | `Knowledge level of a concept` | `ActionGetConceptKnowledge` |
+| Training | `Modify knowledge level of a concept` | `ActionModifyConceptKnowledge` |
+| Training | `Set knowledge level of a concept` | `ActionSetConceptKnowledge` |
+| Training | `Set Tip Priority` | `ActionSetTipPriority` |
+| Training | `Show a training message when concept knowledge reaches a threshold` | `TrainingMessageTrigger` |
+| Training | `Show training message` | `ActionShowTrainingMessage` |
+| Training | `Stop training message from displaying if queued or currently displaying` | `ActionClearTrainingMessage` |
+| Variable | `Addition` | `ActionVariableAdd` |
+| Variable | `Assign (If Not Exist)` | `ActionVariableAssignIfNotExist` |
+| Variable | `Assignment` | `ActionVariableAssign` |
+| Variable | `Decrement` | `ActionVariableDecrement` |
+| Variable | `Division` | `ActionVariableDivide` |
+| Variable | `Increment` | `ActionVariableIncrement` |
+| Variable | `Multiplication` | `ActionVariableMultiply` |
+| Variable | `Random Number` | `ActionRandomNumber` |
+| Variable | `Subtraction` | `ActionVariableSubtract` |
+| Volumes | `Enable or disable a CascadingWaterVolume` | `ActionEnableOrDisableCascadingWaterVolume` |
+| Volumes | `Enable or disable a ShockDamageVolume` | `ActionEnableOrDisableDamageVolume` |
+| Watch | `Create a new watcher` | `ActionCreateWatcher` |
+| Watch | `Disable Watcher` | `ActionDisableWatcher` |
+| Watch | `Enable Watcher` | `ActionEnableWatcher` |
+| Watch | `Test Property` | `ActionPropertyTest` |
+| Watch | `Watcher` | `Watcher` |
+| Weapon | `Remove a Holdable.` | `ActionRemoveAvailableHoldable` |
 
 ## Related documents
 

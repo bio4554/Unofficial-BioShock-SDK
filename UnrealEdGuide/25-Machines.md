@@ -25,9 +25,8 @@ behaviour that differs from the game's own maps, and test every setup in the gam
 
 ## How machines are set up
 
-Every machine is a preset class of `ShockDesignerClasses.pkg`. In the Actor Class browser, use
-File > Open Package to load `Content\ShockDesignerClasses.pkg` from the content library. The
-machine classes sit at these paths in the tree:
+Every machine is a preset class of `ShockDesignerClasses.pkg`. The machine classes sit at these
+paths in the Actor Class browser:
 
 ```
 Actor
@@ -75,7 +74,8 @@ the Scripting category.
 
 ### Place a machine
 
-1. In the Actor Class browser, select the class, for example `PlaceableVendingStation`.
+1. In the Actor Class browser, expand the path shown in "How machines are set up" and select
+   the class, for example `PlaceableVendingStation`.
 2. Right-click the floor and click **Add PlaceableVendingStation here**.
 3. Rotate the machine so that its front faces the room. The player is not moved to a stand
    position; the machine only needs to be reachable.
@@ -242,7 +242,8 @@ past it, with `ActionActivateResurrectionStation`:
    Set its `Label`, for example `ResTrigger_Lobby`.
 2. Place a Script. Set `TriggeredBy` to the trigger's Label and `scriptMessageClass` to the
    trigger's enter message.
-3. Add an action, pick `ActionActivateResurrectionStation` and click **New**. Set
+3. Add an entry to `Actions`. In its drop-down, under `+ Machines`, pick
+   `Activate Resurrection Station.` (`ActionActivateResurrectionStation`). Set
    `ResurrectionStationLabel` to the chamber's Label. Leave `ActivateStation` True. The row
    reads `Activate resurrection station with label ResStation_Lobby.`
 4. Save the map and run Build > Play Level (Ctrl+P). Walk past the chamber, then die. The

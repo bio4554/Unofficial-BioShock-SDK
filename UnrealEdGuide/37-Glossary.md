@@ -23,7 +23,7 @@ document is not clear. The other documents use these terms with exactly these me
 | baked map | A `.bsm` written by File > Bake. The game plays it. It embeds every object it needs. |
 | bind pose | The rest pose of a skeletal mesh. An actor with no StartingPose draws in this pose. |
 | clip | One animation of a skeletal mesh, named after the action it was exported from. Scripts and actor properties refer to a clip by its name. |
-| binding | An entry in an action's `resolveInfoList` (the Bindings section). It feeds one field of the action from a variable or from a nested action when the action runs. |
+| binding | A field of an action that takes its value from a variable or from a nested action when the action runs. Type a variable's name in the field, or use the field's Use Action button for a nested action. |
 | Booty | The class of a corpse that a Little Sister can gather ADAM from. See [30-Corpses.md](30-Corpses.md). |
 | brush | A convex solid that you add to or subtract from the world. Brushes define the BSP. |
 | BSP | Binary space partitioning: the world geometry that the CSG operations of the brushes produce. The BSP defines the zones, the collision of the world, and the lightmapped surfaces. |

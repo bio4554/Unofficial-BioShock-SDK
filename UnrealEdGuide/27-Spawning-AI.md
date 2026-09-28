@@ -119,10 +119,8 @@ read-only. The bake fills them from the actors that name the zone. See "What the
 
 ### The AI classes
 
-The classes you put in a spawner's `...AITypes` lists come from `ShockAIClasses.pkg`. In the
-Actor Class browser, use File > Open Package to load `Content\ShockAIClasses.pkg` from the
-content library. Without it, the class drop-down of the lists is empty. Use the classes
-whose name starts with `Spawned`:
+The classes you put in a spawner's `...AITypes` lists come from `ShockAIClasses.pkg`. Use the
+classes whose name starts with `Spawned`:
 
 | Class | What it is | Spawner |
 | --- | --- | --- |

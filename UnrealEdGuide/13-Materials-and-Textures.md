@@ -389,7 +389,7 @@ through UseSpecularCubemaps and ReflectionCubemap.
 The content library holds no cubemaps. Each map holds its own, one per CubemapProbe actor,
 in a Cubemaps group inside the map. The BioShock editor bakes them for you:
 
-1. Place a CubemapProbe actor (Actor Class browser, Engine group) in each room or area that
+1. Place a CubemapProbe actor (Actor Class browser: `Actor` > `CubemapProbe`) in each room or area that
    has reflective surfaces. Put it where a reflective surface would "see" the room from,
    about eye height and away from walls. One probe per room is the usual density; retail
    maps use 3 to 31 per level.

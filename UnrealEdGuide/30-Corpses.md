@@ -40,9 +40,9 @@ spawn zone can cover many BSP zones, and a BSP zone can belong to several spawn 
 
 ## Place a corpse
 
-1. In the Actor Class browser, use File > Open Package to load `Content\ShockAIClasses.pkg`
-   from the content library.
-2. Expand Actor > ReactiveActor > ReactiveAnimatedMesh > Booty and select a class:
+1. In the Actor Class browser, expand `Actor` > `ReactiveActor` > `ReactiveAnimatedMesh` >
+   `Booty` > `PlacedBooty` and select a class. `PlacedBooty` itself is the generic corpse; the
+   preset corpses are one level below it:
 
 | Class | Corpse |
 | --- | --- |
@@ -51,8 +51,8 @@ spawn zone can cover many BSP zones, and a BSP zone can belong to several spawn 
 | `ProRosieBooty` | A Rosie corpse. The mesh is preset. |
 | `PlacedBooty` | A generic corpse. Set `Mesh` yourself. |
 
-3. Right-click the floor and click **Add <class> here**.
-4. Check the height. See below.
+2. Right-click the floor and click **Add <class> here**.
+3. Check the height. See below.
 
 ### Placement height
 

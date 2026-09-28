@@ -43,7 +43,7 @@ You need three things:
 - Use documents 36 to 38 as references: troubleshooting, the glossary, and the keyboard and
   mouse reference.
 
-Documents 12 and 16 are not written yet. Each one says where its material is today.
+Document 16 is not written yet. It says where its material is today.
 
 Conventions in this guide:
 
@@ -69,7 +69,7 @@ Conventions in this guide:
 | [09-Actors-and-Properties.md](09-Actors-and-Properties.md) | Placing, selecting, moving actors, and the Properties window. |
 | [10-Static-Meshes.md](10-Static-Meshes.md) | The Static Mesh browser, the content library, placement, collision, and import. |
 | [11-Skeletal-Meshes-and-Animation.md](11-Skeletal-Meshes-and-Animation.md) | Skeletal meshes and their animations: the Animation browser, preparing and exporting a model in Blender, the glTF import, replacing animations, placing an animated mesh in a map. |
-| [12-Doors.md](12-Doors.md) | Not written yet. The game's doors, their keypads and buttons, and the AI path through them. |
+| [12-Doors.md](12-Doors.md) | The game's doors: placing and fitting a door, locked and open doors, keypads and switches, the zone portal in the doorway, and the AI path through a door. |
 | [13-Materials-and-Textures.md](13-Materials-and-Textures.md) | The Texture browser, BioShock's material classes, the Shader properties, and texture import. |
 | [14-Lighting.md](14-Lighting.md) | BioShock's lighting system: light properties, the static bake, ambient light, and the lighting workflow. |
 | [15-Water-and-Fluids.md](15-Water-and-Fluids.md) | Water materials, fluid volumes, and caustics. |

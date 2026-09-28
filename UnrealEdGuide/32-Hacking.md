@@ -47,11 +47,12 @@ opens, a hacked turret fights for the player. You do not set any of that.
 | Security camera | `SecurityCameraSpawner` | The `ShockAI` package | `HackInfoName` (Hacking) on the spawner |
 | Security bot | `SecurityBotSpawner` | The `ShockAI` package | The three names on the spawning manager, see below |
 
-The category of the property is in parentheses. To place the machines and the safes, load
-`Content\ShockDesignerClasses.pkg` in the Actor Class browser with File > Open Package. The
-safes sit under `Actor` > ... > `ReactiveAnimatedMesh` > `AnimatedContainer` > `SecurityCrate`.
-`DoorKeypadControl` sits under `Actor` > `DoorAttachment` > `DoorAccessControl`; set its
-`DoorLabel` to the Label of the door it controls. The spawners are covered in
+The category of the property is in parentheses. The machines and the safes are in
+`ShockDesignerClasses.pkg`. The safes sit under `Actor` > `ReactiveActor` > `ReactiveAnimatedMesh` > `AnimatedContainer` >
+`SecurityCrate`.
+`DoorKeypadControl` sits under `Actor` > `StaticMeshActor` > `DoorAttachment` >
+`DoorAccessControl`; set its `DoorLabel` to the Label of the door it controls. See "Keypads" in
+[12-Doors.md](12-Doors.md). The spawners are covered in
 [31-Security.md](31-Security.md). A turret, a camera and a bot exist only in the game, so their
 hack settings live on the spawner that makes them.
 
