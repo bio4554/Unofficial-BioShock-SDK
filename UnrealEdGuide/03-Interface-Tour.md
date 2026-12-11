@@ -27,7 +27,7 @@ main window.
 
 | Menu | Contents |
 |---|---|
-| File | New, Open, Save (Ctrl+L), Save As, Bake, Import and Export of `.t3d` map text, Import and Export of INT localization files. |
+| File | New, Open, Save (Ctrl+L), Save As, Bake, Import and Export of `.t3d` map text, Export of INT localization files. |
 | Edit | Undo (Ctrl+Z), Redo (Ctrl+Y), Search for Actors, Cut, Copy, Paste, Duplicate (Ctrl+W), Delete, Select None (Shift+Z), Select All Actors (Shift+A), Select All Surfaces (Shift+S), Select Surfaces submenu. |
 | View | Log, the browsers, Actor Properties (F4), Surface Properties (F5), Level Properties (F6), Advanced Options, the Viewports submenu, Background Image. |
 | Brush | Brush Clip, Reset, Scale, Add (Ctrl+A), Subtract (Ctrl+S), Intersect (Ctrl+N), Deintersect (Ctrl+D), Add Mover, Add Antiportal, Add Special, Open Brush (Ctrl+B), Save Brush As, Import, Export, Batch Import. |

@@ -96,6 +96,7 @@ Conventions in this guide:
 | [36-Troubleshooting.md](36-Troubleshooting.md) | Symptoms, causes, corrections, and known limits. |
 | [37-Glossary.md](37-Glossary.md) | Terms used in this guide. |
 | [38-Keyboard-and-Mouse-Reference.md](38-Keyboard-and-Mouse-Reference.md) | Keyboard shortcuts and mouse combinations. |
+| [39-Automation-with-edctl.md](39-Automation-with-edctl.md) | `System\edctl.exe`: how a program, such as an AI agent, sends commands to a running editor and reads the results. Written for the agent as the reader. |
 
 ## Not covered
 
