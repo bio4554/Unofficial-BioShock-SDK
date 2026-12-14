@@ -318,6 +318,33 @@ Select a texture in the Texture browser first.
 | Shift + Left click on a surface | Apply the current texture to every selected surface. |
 | Ctrl + Shift + Left click on a surface | Select the brush that owns the surface. |
 
+## Content Browser
+
+These actions work in the Content Browser (View > Show Content Browser). See "The Content
+Browser" in [03-Interface-Tour.md](03-Interface-Tour.md).
+
+| Action | Result |
+| --- | --- |
+| Left click on a tile | Select the asset. The preview pane shows a mesh or a material. |
+| Ctrl + Left click, Shift + Left click on a tile | Add the tile, or a range of tiles, to the selection. |
+| Double-click on a tile, or Enter | Use the selected asset: load it and make it the current asset of its type. |
+| Right click on a tile | Open the menu of the asset. |
+| Right click on an item of the folder tree | Open the menu of the folder, the collection or the list. |
+| Type letters in the assets | Select the next asset whose name starts with the letters. |
+| Ctrl + mouse wheel over the tiles | Change the tile size. |
+| Drag a tile into a level viewport | Place a static mesh or an actor of a class. Apply a material to the surface or the static mesh under the cursor. |
+| Drag tiles to Favourites or to a collection in the folder tree | Add the selected assets to that list. |
+| Escape, or Right click, during a drag | Stop the drag. |
+
+In the preview pane:
+
+| Buttons | Result |
+| --- | --- |
+| Left drag | Turn the mesh. |
+| Right drag, or the mouse wheel | Go nearer or farther. |
+| Left + Right drag, or Middle drag | Move the mesh. |
+| Double-click | Go back to the first view. |
+
 ## Related documents
 
 - [03-Interface-Tour.md](03-Interface-Tour.md)

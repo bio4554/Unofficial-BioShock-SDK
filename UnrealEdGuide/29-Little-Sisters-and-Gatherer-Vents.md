@@ -55,7 +55,8 @@ game's configuration; the map only names the archetype.
 2. Expand Actor > StaticMeshActor > GathererVent and select `PlacedGathererVent`.
 3. Right-click the floor at the foot of a wall and click **Add PlacedGathererVent here**.
 4. Move and rotate the vent so that it sits flush against the wall, with its front open to the
-   room. The game's own maps place every vent this way.
+   room. The game's own maps place every vent this way. The front of the vent is its own +X
+   side: with a yaw of 0 the front looks along +X of the map.
 5. Press F4 and set the properties in the table below.
 
 | Property | Category | Meaning |
@@ -181,7 +182,8 @@ finds nothing, and the Big Daddy puts her back. See [30-Corpses.md](30-Corpses.m
 | `WP_AI_GathererGun.pkg` | The ADAM extractor she carries. |
 | `vo_gatherer_audio.pkg`, `Gatherer_audio.pkg` | Her voice and sounds. The bake pulls them in through the effects database; nothing to do. |
 
-You load the first two in the Actor Class browser. The bake handles the rest.
+`ShockAIClasses.pkg` is always loaded. You load `GathererVentMesh.pkg` in the Actor Class
+browser. The bake handles the rest.
 
 ## Related documents
 

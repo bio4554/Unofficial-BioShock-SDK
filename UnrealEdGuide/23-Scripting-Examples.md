@@ -106,8 +106,8 @@ scripts.
 - The player pawn's Label is `Player`.
 - The level's own Label is the map file name in lower case, for example `0-lighthouse`.
 
-**NOTE:** Edit > Copy and Edit > Paste do not carry an actor's `Label`. Set it again after
-you paste.
+**NOTE:** A pasted or duplicated actor has the `Label` of the original. Give the copy its
+own `Label` when the two actors must not share one.
 
 ### How scripts start
 
@@ -514,10 +514,10 @@ Script  Label=AnyFriendKilled            -- callee, shared by Friend1Killed to F
   [0] ActionVariableIncrement   Target=global_NumFriendsKilled
   [1] ActionIf   testsOr: BooleanStatement lhs="global_NumFriendsKilled" logicOp=LOGICOP_EQUALS rhs="4"
         trueActions:
-          [0] ActionRetractFact   Slot_1=TimeToFindCronies
+          [0] ActionRetractFact   Slot1=TimeToFindCronies
         elseActions:
-          [0] ActionAssertFact   Slot_1=TimeToFindCronies
-  [2] ActionAssertFact   Slot_1=TimeToPhotoCronies
+          [0] ActionAssertFact   Slot1=TimeToFindCronies
+  [2] ActionAssertFact   Slot1=TimeToPhotoCronies
 ```
 
 The retail map stores `TriggeredBy="Friend1"` and `messageFilter.PawnLabel=Friend` on `Friend1Killed` (`Script_47`).
@@ -713,7 +713,7 @@ Script  Label=CohenEntrance  scriptMessageClass=Message  TriggeredBy="CohenLookT
   [0] ActionSetProperty   Object=CohenEntrance  Property=enabled  NewValue="False"
   [1] ActionSetProperty   Object=CohenLookTrigger  Property=enabled  NewValue="False"
   [3] ActionVariableAssignIfNotExist   lhs=global_RecCohenDeployed  rhs="True"
-  [6] ActionAssertFact   Slot_1=TimeToGoToDeck
+  [6] ActionAssertFact   Slot1=TimeToGoToDeck
   [10] ActionNonBlockingExecuteScript   targetScript=MoveBathyPlug
   [18] ActionPlayEffect   EffectTag=SmokePoof  ActorLabel=CohenSmoke
   [19] ActionTeleportPawnToLocation   PawnLabel=Cohen  MarkerLabel=CohenAppearsMarker

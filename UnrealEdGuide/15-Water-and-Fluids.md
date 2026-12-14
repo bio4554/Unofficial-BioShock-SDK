@@ -176,7 +176,7 @@ water is a still, flat mesh, the splash does not play, or the water lands on bar
 | The puddle mesh | A puddle static mesh from `Gen_Water.pkg`: `LongPuddle`, `RoundPuddle`, `Drip_puddle`, `UPuddle` or one of the `Drippy` variants | On the floor where the water lands |
 | The splash emitter | An Emitter actor from `FXClass.pkg`: `WaterSplash_Small`, `WaterSplash_SmallPP`, `WaterSplashSpray_Small`, `Splash_Trickle` or `Splash_SmallStream` | On the floor at the foot of the water mesh, inside the puddle |
 | The volume | A CascadingWaterVolume | A brush that encloses the water mesh from top to floor |
-| The links | The volume's `WaterMesh_1` and `WaterSplashEffect` properties | Point them at the water mesh actor and the splash emitter |
+| The links | The volume's `WaterMesh1` and `WaterSplashEffect` properties | Point them at the water mesh actor and the splash emitter |
 
 1. Place the water mesh. In the Static Mesh browser, open `Gen_Water.pkg` and select the
    mesh. Right-click the wall or ceiling in a viewport and click **Add Static Mesh**. Move
@@ -191,7 +191,7 @@ water is a still, flat mesh, the splash does not play, or the water lands on bar
 5. In the CSG group of the button bar, right-click the Volume button and click
    CascadingWaterVolume. The BioShock editor creates the volume from the builder brush.
 6. Select the volume and press F4. Open the Water category.
-7. Click `WaterMesh_1`, click the Find button, then click the water mesh actor in a viewport.
+7. Click `WaterMesh1`, click the Find button, then click the water mesh actor in a viewport.
 8. Click `WaterSplashEffect`, click the Find button, then click the splash emitter in a
    viewport.
 9. Build > Rebuild, then Build > Rebuild Lighting Only, then test with Play Map.
@@ -211,10 +211,10 @@ it; save it again.
 | Property | Category | Function |
 |---|---|---|
 | Axis | Water | The flow axis: CWV_X_Axis or CWV_Y_Axis. The retail maps leave it at the default |
-| WaterMesh_1 | Water | The water mesh actor. Use the Find button, then click the actor in a viewport |
+| WaterMesh1 | Water | The water mesh actor. Use the Find button, then click the actor in a viewport |
 | WaterSplashEffect | Water | The Emitter actor that plays the splash at the bottom. Use the Find button, then click the actor |
 
-A volume with an empty `WaterMesh_1` or `WaterSplashEffect` does not complete the effect.
+A volume with an empty `WaterMesh1` or `WaterSplashEffect` does not complete the effect.
 Set both references before you test in the game.
 
 **NOTE:** The script action Enable or disable a cascading fluid volume targets this volume by
@@ -281,7 +281,7 @@ Do not use them for BioShock water.
 | Caustics draw on the ceiling | The projector points up. Reset its rotation |
 | Caustics do not draw on a prop | The prop's material has AcceptProjectors off, or the actor has bAcceptsProjectors off |
 | The water does not move | The material has no animator. Pick a library material with a panner |
-| A wall sheet or cascade is a still, flat mesh in the game, or no splash plays | No CascadingWaterVolume around the mesh, or its `WaterMesh_1` or `WaterSplashEffect` is empty. See "Place falling water" |
+| A wall sheet or cascade is a still, flat mesh in the game, or no splash plays | No CascadingWaterVolume around the mesh, or its `WaterMesh1` or `WaterSplashEffect` is empty. See "Place falling water" |
 | The water falls onto bare floor | No puddle mesh under the water mesh |
 | The game crashes as the map loads after you placed a splash emitter | The map was saved by SDK 0.1.4 or earlier. Open and save it with a newer SDK, or delete the emitters |
 

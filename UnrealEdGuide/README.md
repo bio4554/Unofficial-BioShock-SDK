@@ -42,6 +42,9 @@ You need three things:
   hand.
 - Use documents 36 to 38 as references: troubleshooting, the glossary, and the keyboard and
   mouse reference.
+- Read document 39 when a program, such as an AI agent, is to build or change a map in the
+  editor. Its first section is for you. The other sections, and document 40, are for the
+  agent.
 
 Document 16 is not written yet. It says where its material is today.
 
@@ -60,7 +63,7 @@ Conventions in this guide:
 | --- | --- |
 | [01-Introduction.md](01-Introduction.md) | What the SDK is, what you can do with it, the level and package workflows. |
 | [02-Setup.md](02-Setup.md) | The installer, the SDK Manager and the first setup, the SDK folder, the `.ini` settings, the first start, and the log. |
-| [03-Interface-Tour.md](03-Interface-Tour.md) | The main window, the toolbars, the browsers, and the Properties windows. |
+| [03-Interface-Tour.md](03-Interface-Tour.md) | The main window, the toolbars, the browsers, the Content Browser, and the Properties windows. |
 | [04-Viewports-and-Navigation.md](04-Viewports-and-Navigation.md) | Viewport types, camera controls, view modes, and the grid. |
 | [05-Concepts-for-Hammer-Radiant-and-UE-Users.md](05-Concepts-for-Hammer-Radiant-and-UE-Users.md) | How the BioShock editor's concepts map to Hammer, Radiant, and newer Unreal Engine editors. |
 | [06-BioShock-Mapping-Guidelines.md](06-BioShock-Mapping-Guidelines.md) | How the retail levels are built: the BSP shell plus kit meshes, the 256-unit module, zoning, ambient and lighting presets, order of work. |
@@ -96,7 +99,8 @@ Conventions in this guide:
 | [36-Troubleshooting.md](36-Troubleshooting.md) | Symptoms, causes, corrections, and known limits. |
 | [37-Glossary.md](37-Glossary.md) | Terms used in this guide. |
 | [38-Keyboard-and-Mouse-Reference.md](38-Keyboard-and-Mouse-Reference.md) | Keyboard shortcuts and mouse combinations. |
-| [39-Automation-with-edctl.md](39-Automation-with-edctl.md) | `System\edctl.exe`: how a program, such as an AI agent, sends commands to a running editor and reads the results. Written for the agent as the reader. |
+| [39-Automation-with-edctl.md](39-Automation-with-edctl.md) | `System\edctl.exe`: how a program, such as an AI agent, sends commands to a running editor and reads the results. A section for the person who starts the agent, then the playbook, written for the agent as the reader. |
+| [40-Automation-Verb-Reference.md](40-Automation-Verb-Reference.md) | The reference of the commands that `edctl` sends: the arguments, the reply and the errors of each verb. Written for the agent as the reader. |
 
 ## Not covered
 

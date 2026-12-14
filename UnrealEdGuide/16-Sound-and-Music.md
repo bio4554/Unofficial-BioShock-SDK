@@ -17,6 +17,12 @@ ZoneInfo's ReverbType (category Sound) picks it, and changing the type changes t
 listen. Music, voice streams and the sounds that effect events play are not heard in the editor;
 test those in the game with Play Map. See [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md).
 
+**NOTE:** The Content Browser lists the sounds of every sound package. You do not open a
+package first. Click View > Show Content Browser, select the Audio folder and click the
+Sounds filter button. Right-click a sound and click Play to hear it. Double-click a sound to
+select it in the Sound browser. See "The Content Browser" in
+[03-Interface-Tour.md](03-Interface-Tour.md).
+
 Until this document exists, the material is spread over these places:
 
 - The sound actors in the class list: "Where the placeable classes are" in
@@ -27,6 +33,7 @@ Until this document exists, the material is spread over these places:
 
 ## Related documents
 
+- [03-Interface-Tour.md](03-Interface-Tour.md)
 - [09-Actors-and-Properties.md](09-Actors-and-Properties.md)
 - [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md)
 - [22-Scripting-Action-Reference.md](22-Scripting-Action-Reference.md)

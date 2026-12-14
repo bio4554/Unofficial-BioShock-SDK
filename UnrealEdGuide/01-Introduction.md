@@ -89,7 +89,7 @@ A script package goes through these steps. See [33-UCC-and-Script-Packages.md](3
 |---|---|
 | [01-Introduction.md](01-Introduction.md) | This document. |
 | [02-Setup.md](02-Setup.md) | The installer, the SDK Manager, the first setup, the SDK folder, `.ini` settings, first start, the log. |
-| [03-Interface-Tour.md](03-Interface-Tour.md) | The main window, toolbars, browsers and Properties windows. |
+| [03-Interface-Tour.md](03-Interface-Tour.md) | The main window, toolbars, browsers, the Content Browser and Properties windows. |
 | [04-Viewports-and-Navigation.md](04-Viewports-and-Navigation.md) | Viewport types, camera controls, view modes, grid. |
 | [05-Concepts-for-Hammer-Radiant-and-UE-Users.md](05-Concepts-for-Hammer-Radiant-and-UE-Users.md) | How the BioShock editor's ideas map to Hammer, Radiant and newer Unreal Engine editors. |
 | [06-BioShock-Mapping-Guidelines.md](06-BioShock-Mapping-Guidelines.md) | How the retail levels are built, kit sizes, presets, order of work. |

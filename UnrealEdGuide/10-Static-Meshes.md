@@ -98,6 +98,23 @@ packages. District art has a prefix that names the level.
 | `MA_` | Interactive machines. |
 | `WP_`, `PU_` | Weapons and world pickups. |
 
+### Find a mesh with the Content Browser
+
+The Content Browser lists the static meshes of every package. You do not open a package
+first.
+
+1. Click View > Show Content Browser.
+2. Select a folder in the folder tree: Generic for the shared kit, a folder under Districts
+   for the art of one level, or All Content.
+3. Click the Static Meshes filter button in the toolbar of the Content Browser.
+4. Type a part of the mesh name or of the package name in the Search box.
+5. Click a mesh to see it in the preview pane. Double-click it to make it the current
+   static mesh. The Static Mesh browser then shows the mesh in its package.
+
+See "The Content Browser" in [03-Interface-Tour.md](03-Interface-Tour.md).
+
+### Open a package in the Static Mesh browser
+
 Open a package with File > Open... in the Static Mesh browser. The file dialog starts in
 the content library folder and lists its `.pkg` packages. Select one.
 
@@ -110,9 +127,15 @@ the content library folder and lists its `.pkg` packages. Select one.
 The BioShock editor places a StaticMeshActor with the mesh at the click point. Move and rotate it as
 described in [09-Actors-and-Properties.md](09-Actors-and-Properties.md).
 
+As an alternative, drag the mesh from the Content Browser into a viewport. The BioShock
+editor places the StaticMeshActor at the point where you drop the mesh. See "Drag an asset
+into a viewport" in [03-Interface-Tour.md](03-Interface-Tour.md).
+
 To place another copy of a mesh that is already in the map, select the actor and press
 Ctrl + W. To change the mesh of an actor, select the mesh in the browser, open the
 Properties window and click the Use button next to StaticMesh in the Display category.
+To find the mesh of an actor in the content library, right-click the actor and click the
+Find in Content Browser command.
 
 **Select > Matching Static Meshes** on the right-click menu selects every actor that uses
 the same mesh.
@@ -314,6 +337,7 @@ replaced file can stop the game from loading.
 ## Related documents
 
 - [02-Setup.md](02-Setup.md)
+- [03-Interface-Tour.md](03-Interface-Tour.md)
 - [07-BSP-Geometry.md](07-BSP-Geometry.md)
 - [09-Actors-and-Properties.md](09-Actors-and-Properties.md)
 - [13-Materials-and-Textures.md](13-Materials-and-Textures.md)

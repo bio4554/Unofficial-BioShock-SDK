@@ -408,7 +408,9 @@ What to check after a bake:
   `AIArchetypeNames`.
 - A name in `OverriddenAIArchetypeNames` must also be in `AIArchetypeNames`, or the bake does
   not embed its content. The archetype then joins the random mix of that class on the other
-  spawners.
+  spawners. The same rule applies to the archetype names in the fields of the script actions
+  `ActionSpawnAI`, `ActionSpawnLinkedGathererAndProtector` and
+  `ActionSpawnPlayerEscortedGatherer`.
 - Repopulation is not tested with this SDK.
 - The path build makes no ceiling network. A `SpawnedCeilingCrawler` has nothing to crawl on.
 - A custom archetype is not delivered to the game. Use the game's own archetype names.

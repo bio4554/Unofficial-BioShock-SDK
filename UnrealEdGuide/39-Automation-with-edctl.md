@@ -10,15 +10,58 @@ and pictures. This document is written for an AI agent that builds a map this wa
 the agent. Give it to your agent as its first reading. Automation is a new part of the SDK:
 section 16 lists the faults that are known.
 
-It is a digest. `edctl --help` has the full reference of the client. The subject matter is in
-the other documents of this guide ("Guide: 07" is document 07). Read the document before you
-do a kind of work for the first time.
+It is a digest. Document 40 has the full rules of each verb: its arguments, its reply and its
+errors. `edctl --help` has the full reference of the client. The subject matter is in the
+other documents of this guide ("Guide: 07" is document 07). Read the document before you do a
+kind of work for the first time.
 
 Every command block and every T3D block in this document was run against the editor: rooms,
 portals, lights, a door, paths, a script, a spawner, a build, a bake.
 
 Scope: level authoring. Brushes, surfaces, actors, properties, lights, paths, scripts, build,
 map check, bake. Not the material, particle and animation editors. No playtest verb exists yet: your work ends with a bake, and a person plays the map.
+
+## For the person who starts the agent
+
+This section is for you, the person. "You" in every later section is the agent.
+
+1. Make a work folder outside the game's folders and outside the SDK folder. If the agent
+   is to change a map that you have, put a copy of the map there. The agent works on the
+   copy.
+2. Start the editor with the command server. Open a command prompt in the SDK's `System`
+   folder and run `UnrealEd.exe -edserver`. The editor looks and works as it does without
+   the switch.
+3. Give the agent these things:
+   - this document and document 40 as its first reading;
+   - the path of the guide folder (`UnrealEdGuide` in the SDK folder), for the other
+     documents;
+   - the path of `System\edctl.exe`;
+   - the path of the work folder, and the file name of the map;
+   - what to build.
+4. When the agent has made a baked map, put it into the game and play it (document 18,
+   "Deploy a baked map"). The agent cannot play the map. Tell it what you saw.
+
+What you must know:
+
+- **The agent needs two abilities:** to run a command-line program, and to look at PNG
+  pictures. An agent that cannot look at pictures cannot judge its own work.
+- **Only programs on your computer can send commands.** The command server does not
+  listen on the network.
+- **A command can do what you can do in the editor.** It can save a map over any file that
+  you can write. Tell the agent which folder is its work folder.
+- **The title bar of the editor shows `[agent]`** while commands come in. You can look at
+  the map and move the camera. Do not change the map or the selection while the agent
+  works.
+- **The editor shows no message box for a question that an agent's command raises.** The
+  agent gets the question as text.
+- **An editor that was started with `-edserver` shows no crash window.** After a critical
+  error it closes, and the reason is at the end of `System\Editor.log`. Start the editor
+  again and tell the agent.
+- **The agent's restore points are map files** in `Maps\_agent` in the SDK folder, not in
+  the work folder. Delete them when the work is done.
+- **One agent for one editor.** Two agents that send commands to one editor change each
+  other's selection and answers.
+- Section 16 lists the faults that are known.
 
 ## 1. Talk to the editor
 
@@ -41,7 +84,8 @@ edctl shot view.png ACTOR=PlayerStart0   the map as a viewport shows it
 - **Reply:** first line `OK` or `ERR <reason>`, then `key=value` lines and tables (a header
   line that starts with `#`, then tab-separated rows), then `LOG <event>: <text>` lines (what
   the command wrote to the editor log). `--json` gives one object:
-  `{"ok","status","error","prompts","values","rows","text","log"}`. Every value is a string.
+  `{"command","ok","status","error","prompts","values","rows","text","log"}`. Every value is
+  a string.
 - **Exit codes:** 0 `OK`; 1 `ERR`; 2 no editor is listening; 3 no reply in time (the command
   can still be running); 4 the pipe closed (the editor went down); 5 `OK`, but a question got
   the default answer, so the command has probably done nothing; 6 `plan` made no picture.
@@ -97,6 +141,17 @@ defaults and every instance; use `BIO SET`).
   `Content\Maps`. Never save over a content library package.
 - **`MAP NEW` and `MAP LOAD` drop unsaved changes without a question.** Look at `changed=`
   of `BIO LEVEL` and save first.
+- **Read the `LOG` lines of `MAP LOAD` when the map is not your own.**
+  `Failed to load '<package>'`: the map uses a package that the editor does not have. Its
+  materials and meshes are `None`, and map check lists `NULL material reference(s)`. Ask the
+  person for the package file, and load the map again before any work.
+  `Missing Class Class <Package.Name>`: the map has actors or values of a class that the
+  editor does not have. They are gone in the open map, and a save loses them in the file.
+  Stop and tell the person.
+- **In a map that a person made, know which actors are yours.** Actor names are numbers that
+  the editor uses again, so "the low numbers are the person's" is wrong. Keep the `name=` of
+  each reply, or give your actors names with a prefix of your own (section 13):
+  `BIO ACTORS NAME=<prefix>*` then lists them.
 - **If the editor goes down** the command answers `ERR critical error: ...` and the next
   calls end with exit code 2. The process ends by itself. Start the editor again,
   `MAP LOAD` the map's file, `BIO RESTORE` the last checkpoint. The reason is in
@@ -150,7 +205,7 @@ Guide: 05 (concepts), 06 (mapping guidelines), 07 (BSP).
 
 ## 5. Geometry
 
-Guide: 07.
+Guide: 07. Verbs: document 40.
 
 **A brush is made in three commands:** shape the builder brush, place it, apply it.
 
@@ -161,8 +216,9 @@ BRUSH SUBTRACT
 ```
 
 - `BIO BRUSH` alone lists the builders and their parameters. For `Cube`: `Breadth` is the
-  size along X, `Width` along Y, `Height` along Z. The reply gives `min=`, `max=`, `size=`
-  in world units: check them.
+  size along X, `Width` along Y, `Height` along Z. The reply gives `size=` in world units:
+  check it. Its `min=` and `max=` are for the place where the builder brush stands at that
+  moment, which is the place of the brush before: `BRUSH MOVETO` comes next.
 - The shape is centred on the brush's location. A room with its floor at Z=0 and a height
   of 384 has its brush at Z=192.
 - `BRUSH SUBTRACT` cuts a room, `BRUSH ADD` makes a solid block. The reply has the new
@@ -187,6 +243,34 @@ BRUSH SUBTRACT
 (`BlockingVolume`, `TriggerVolume`, `PhysicsVolume`, `FluidVolume`, `PathBlockingVolume`),
 `BRUSH ADDMOVER CLASS=ScriptableMover STATICMESH=<Package.Name>`, `BRUSH ADDANTIPORTAL`. A
 volume makes no zone and cuts nothing.
+
+**A room that is not a box** is a cylinder with flat sides. This is a room with 8 walls,
+1024 from wall to wall, the walls square to the axes:
+
+```
+BIO BRUSH Cylinder Height=384 OuterRadius=512 Sides=8 AlignToSide=True
+BRUSH MOVETO X=0 Y=4096 Z=192
+BRUSH SUBTRACT
+```
+
+- With `AlignToSide=True`, `OuterRadius` is the distance from the centre to a wall, and the
+  walls at the ends of the X and Y axes are square to them. The reply's `size=` shows it.
+- The polygons are the walls (0 to `Sides` - 1), then the ceiling, then the floor. The
+  `normal` column of `POLY SELECT BRUSH=` shows which wall is which.
+- A box that you subtract across a flat wall makes a doorway, as for a box room.
+- The geometry step can have the warnings `FPoly::Fix: Collapsed a point` and
+  `FPoly::SplitWithPlane: Ignored front sliver` for such a room. Check the zones and a shot;
+  if they are right, the warnings need no action.
+
+**A floor inlay** (a carpet, a field of tiles) is an added brush 8 units thick, in the solid
+below the floor, with its top in the floor plane (Z from floor - 8 to floor). It takes over
+that part of the floor surface, and you give it its own material. On an upper storey keep it
+thinner than the slab, or its underside shows in the ceiling below.
+
+**Very large surfaces.** A build warning `Node side limit reached` comes from one very large
+floor or ceiling polygon that touches many other pieces (the floor of a hall with many
+doorways). The `points` column of `BIO GEOM` shows the corners of each polygon. Split the
+surface with a floor inlay.
 
 **Surfaces.** A surface is named by its brush and the brush's polygon index, which stay
 through a rebuild. `POLY SELECT BRUSH=<brush>` selects all of a brush and lists them with
@@ -263,13 +347,44 @@ BIO ZONES
 BIO SET ZoneInfo0 NormalPressureAmbientColorHigh=(R=32,G=44,B=53) NormalPressureAmbientColorHighMultiplier=40 NormalPressureAmbientContrastPower=2
 ```
 
-- Sky: a subtracted cube that touches no playable room, a `SkyZoneInfo` in it, and the Fake
-  Backdrop flag on the window surfaces that show it. One for a map. Never put the
-  SkyZoneInfo into a playable zone.
+- The ambient colour sets most of the strength. A ZoneInfo with a colour and the
+  multiplier's default of 1 gives almost no light: set the multiplier and the contrast power
+  as above.
+- Distance haze for a long hall:
+  `BIO SET <ZoneInfo> bDistanceFog=True DistanceFogColor=(R=14,G=34,B=30) DistanceFogStart=600 DistanceFogEnd=7000`.
+  It shows in a `MODE=lit` shot of a hall 6000 long and makes no difference in rooms. It is
+  not tested in the game.
+
+**The sky** (the ocean and the city behind a window) is a box of its own, far from the
+rooms, with the sky mesh in it. One for a map.
+
+```
+BIO BRUSH Cube Height=1536 Width=1536 Breadth=1536
+BRUSH MOVETO X=0 Y=-7000 Z=0
+BRUSH SUBTRACT
+STATICMESH ADD NAME=gen_skyboxmoses.skybox_city X=0 Y=-7000 Z=0
+BIO SET StaticMeshActor9 bUnlit=True Rotation=(Yaw=49152)
+ACTOR ADD CLASS=SkyZoneInfo X=0 Y=-7000 Z=0
+POLY SELECT BRUSH=Brush8 POLY=1
+POLY SET SETFLAGS=128
+BIO DESELECT
+```
+
+- The sky box touches no room. The mesh is a sphere with its pivot in its centre; the
+  SkyZoneInfo stands in the centre of the sphere. The sphere has the same picture two times
+  around: a yaw and that yaw + 32768 look the same.
+- **The player sees the sky through surfaces with the Fake Backdrop flag** (128). Make a
+  chamber behind the window: a subtracted box as large as the view needs, with the flag on
+  its far wall, its side walls and its ceiling (the last three lines of the block set it on
+  one wall). The floor of the chamber, rocks and other props, and lights in the chamber are
+  the near part of the view.
+- The chamber is a zone: a portal in the window opening and a ZoneInfo in the chamber.
+- Never put the SkyZoneInfo into a playable zone.
+- A shot shows the sky only with `SHOW=Backdrop` (section 14).
 
 ## 7. Actors and properties
 
-Guide: 09, 10.
+Guide: 09, 10. Verbs: document 40.
 
 ```
 ACTOR ADD CLASS=PlayerStart X=-256 Y=0 Z=80
@@ -292,7 +407,12 @@ BIO SET Light2 LightBrightness=0.7 LightRadius=500 LightColor=(R=255,G=235,B=174
   written. The reply shows each value as it was read back.
 - **Look before you write:** `BIO OBJ <actor>` shows what differs from the class,
   `BIO OBJ <actor> PROP=<a>,<b>` shows named properties with the names of an enum's values,
-  `BIO OBJ <class>` shows the class's defaults.
+  `BIO OBJ <class>` shows the class's defaults. The `edit` column says what `BIO SET` does
+  with a property: `yes`, it writes it; `no`, it refuses it; `elements`, the array has a
+  fixed number of elements and `BIO SET` writes one that is there.
+- **A property name that ends in a number has two spellings.** The script source and some
+  documents write `WaterMesh_1`, `Slot_1`; the Properties window, the `BIO` reports and
+  exported T3D text write `WaterMesh1`, `Slot1`. The `BIO` verbs and T3D text take both.
 - **Lists:** `BIO ACTORS [CLASS=] [NAME=] [TAG=] [LABEL=] [ZONE=] [BOX=] [PROPS=a,b]`.
 - **Select, copy, delete:** `BIO SELECT <actor> [<actor> ...]` (patterns with `*`),
   `ACTOR DUPLICATE` (the copy is the selection afterwards, a little off the original:
@@ -306,16 +426,25 @@ BIO SET Light2 LightBrightness=0.7 LightRadius=500 LightColor=(R=255,G=235,B=174
   come out in a zone, not in zone 0.
 - **Static meshes:** uniform `DrawScale` on props only; rotate in steps of 16384 where you
   can. `Skins(n)=` replaces material slot n. Use library meshes: they have the collision
-  shapes of the game's own maps.
+  shapes of the game's own maps. `BIO SET <actor> StaticMesh=StaticMesh'<Package.Name>'`
+  gives a placed actor another mesh. `BIO ACTORS CLASS=StaticMeshActor PROPS=StaticMesh`
+  lists the actors with their meshes: use it to find the actors of one mesh.
+- **Small props have collision** (stools, rope poles, carpets, bottles). A prop in the way of
+  a path or of the PlayerStart counts as a wall (section 10).
+  `BIO SET <actor> bCollideActors=False bBlockActors=False` takes its collision away.
+- **A placeable class that shows a skeletal mesh** (`ShockDesignerClasses.AnimatedSlotMachine`)
+  is added and turned like any actor. `BIO GEOM` has its box.
+- **A changed property of a volume, a mesh or a light raises `lightchanged=`:** build the
+  lighting again before the save.
 
-Read the `category` column of `BIO OBJ` with care: a property with a category name is
-editable; `-` is "not editable" **or** "editable, without a category". The fields
-of script actions, triggers, spawners and the spawning manager are of the second kind:
-`BIO SET` writes them. The fields of an action are its first rows, before `actionDisplayName`.
+The `category` column of `BIO OBJ` is the category of the Properties window. `None` is a
+property that the window shows without a category name: the fields of script actions,
+triggers, spawners and the spawning manager. `-` is a property that the window does not
+show. The fields of an action are its first rows, before `actionDisplayName`.
 
 ## 8. Find assets
 
-`BIO ASSETS` lists the content library without loading anything. The `ref`
+`BIO ASSETS` lists the content library without loading anything (document 40). The `ref`
 column is the text a property takes.
 
 ```
@@ -337,8 +466,62 @@ BIO OBJ StaticMesh'Gen_Decor.bench'
 | `ShockDesignerClasses`, `ShockAIClasses`, `Doors` | the placeable game classes |
 
 `STATICMESH ADD NAME=` and `POLY SET TEXTURE=` take the path inside the ref
-(`Gen_Decor.bench`); `BIO SET` takes the whole ref. Both load the asset. Judge a mesh you do
-not know with a shot after you place it; its size is the `box` column of `BIO GEOM`.
+(`Gen_Decor.bench`); `BIO SET` takes the whole ref. Both load the asset. Effects are
+`KIND=Emitter`, not `KIND=Class` (section 12).
+
+**Learn a mesh before you use it.** The name does not tell the size, the place of the pivot
+or the front. The pivots of the library are at a corner, at the back, in the middle or at
+the top.
+
+1. `BIO OBJ StaticMesh'<Package.Name>'` has the line `box=x1,y1,z1,x2,y2,z2`: the mesh
+   around its pivot at yaw 0 and `DrawScale` 1. `size=` is its width along X, Y and Z.
+   Nothing is added to the map. Keep the six numbers.
+
+   ```
+   box=-129.208,-106.883,-0.016,129.445,1.554,130.665
+   size=258.653,108.437,130.682
+   ```
+
+   This is `Gen_Decor.bench`: 259 wide along X and 108 deep. Its pivot is at the middle of
+   one long side (Y goes from -107 to 2) and at the bottom (Z starts at 0). A mesh with Z
+   from -90 to 0 hangs from its pivot; a mesh with equal numbers on both sides of 0 has its
+   pivot in the middle.
+2. Place by the footprint, not by the pivot: from the six numbers, work out the location
+   that puts the centre of the footprint at the X, Y you want and the bottom at the floor.
+   For a yaw of 16384, 32768 or 49152 turn the six numbers first (a quarter turn carries
+   +X to +Y, +Y to -X).
+3. The box does not show what the mesh is or which side is its front. After you add the
+   mesh, take a shot with `MODE=unlit ACTOR=<name>`.
+
+To look at many meshes that you do not know, add them in rows in a map of their own (a
+large lit room) and take the shots there. `MAP NEW` drops the open map, so save your map
+first and load it again afterwards.
+
+These rules held for the kit meshes that were used so far. Check each new mesh with a shot.
+
+| Mesh | Rule at yaw 0 |
+| --- | --- |
+| Wall mesh (`Med_`, `Gen_` panels, most wall signs and neon signs) | its back is at Y=0 of the pivot and its front looks along -Y. On a wall at high Y: yaw 0; at low Y: 32768; at low X: 16384; at high X: 49152 |
+| Ceiling mesh | its top is at Z=0 of the pivot |
+| Prop | most look along -Y. `Res_Decor.fridge` and `Gen_Library.BookShelfLarge` look along +Y; `med_furniture.med_cabinet_01` looks along -X |
+| Door actor (`Doors.<class>`) | the passage is along X |
+| `Gen_Doors.Medical_Door_Frame` | 356 wide, 391 high; the arch is 104 deep and its threshold on the floor is 196 deep (the `box` has the 196); the passage is along Y; made for a wall 96 thick with an opening 256 x 256 |
+| `Gen_Windows.Window_256_512` | 512 wide, 256 high, pivot at the bottom centre; the pane stands in the plane of X and Z (it closes an opening in a wall at high or low Y) |
+| `Gen_Windows.interior_window_256x256` | 256 wide, 16 thick, 256 high, pivot at the bottom centre, the pane in the plane of X and Z; it has its glass |
+| `Gen_Lights.Light_Wall_02` | it sticks out along -X, not -Y. `Gen_Lights.light_ceiling` hangs 90 below its pivot |
+| `Rec_Mall.store_front_small` | the door opening is 224 wide and 256 high, its centre 8 units to +X of the pivot |
+| `Gen_Stairs.stairs` | carries AI paths (section 10); `Gen_Water.FX_StairWater_C` goes at the same location and rotation |
+| `Gen_Library.BookShelfLarge` | the books are meshes of their own (`Gen_Library.BooksShelved01` to `06`) at the same location and rotation |
+| `ShockDesignerClasses.AnimatedSlotMachine` | the front looks along -Y; the actor's place is 10 above the floor |
+| `PlaceableVendingStation` | the front looks along -Y; its place is about 12 above the floor. The front of `PlaceableVendingStationAlt` and of `PlaceableHealthStation` looks along +X |
+
+A wall mesh on a wall that is not on an axis: the yaw is the angle that turns the direction
+(0, -1) to the direction that points from the wall into the room.
+
+Names that mislead: `Gen_Signs.ad_01`, `ad_large` and `frame_and_light` are frames without a
+picture. `Gen_Decor.Small_Stage` is a round drum (`Rec_Mall.sculpture_base`, 566 wide and 56
+high, is a platform). `Gen_Lights.light_chandelier_wide` is 374 high: it hangs into a
+walkway. `Gen_Decor.Palm_Tree` is shiny yellow in a lit shot.
 
 ## 9. Lighting
 
@@ -371,6 +554,30 @@ the zone's ambient colour (section 6) and from extra dim lights.
   count as `lightchanged=`.
 - Read the `info` rows of the lighting step: `unsupported materials=0`, and one
   `Cubemap bake:` row a probe.
+- **A large hall needs more lights than a room.** A store floor of 8192 x 4096 had 44 to 61
+  lights in a zone, and the editor built it. What the game does with that many is not
+  tested.
+- **A mesh that glows lights nothing.** A fixture with a glowing bulb glows also without a
+  Light (`Rec_Architecture.zoo_column` has a glowing capital). Keep a Light beside each one,
+  or the glow stands in a dark room.
+- A light inside an open mesh (a fireplace with arches) shines through the openings only;
+  the mesh itself stays black. `Gen_Lights.Light_Beams` with `bUnlit=True` makes shafts of
+  light for a tall room.
+
+**A dark, dirty room** (the look of most of the game) is made with less light, not with dark
+materials:
+
+- no fill lights; point lights at brightness 0.4 to 0.6 and radius 380 to 440;
+- amber `(R=255,G=196,B=120)` and sick green `(R=170,G=215,B=140)` in place of near-white;
+- one strong spot (brightness 2.2, cone 64) as the only bright place of the room;
+- the lights at fixtures small and warm (0.8, radius 520, `(R=255,G=205,B=140)`), so that
+  each fixture makes a pool of light;
+- `LT_Flicker` on a lamp that is meant to look broken, `LT_SubtlePulse` on some spots;
+- no Light without a fixture, apart from the dim fills of a large hall (0.45, radius 560).
+
+**To change the lights of a map that a person made,** sort the rows of `BIO LIGHTS` by
+effect, brightness, radius and height into kinds (fills, fixture lamps, key spots), and
+change a kind as a whole. Take a shot from the same place before and after.
 
 ## 10. AI paths
 
@@ -391,6 +598,27 @@ Guide: 26. AI walks only along the path network. Every node is placed by hand.
   a GathererVent. Read `nopaths=` (nodes that no path leaves: must be 0), `reachspecs=`, and
   the rows. The plan picture draws the paths; `BIO GEOM` has them as the `paths` column.
 - `FlyingPathNode`s (security bots only): 200 to 250 above a ground node, 150 or less apart.
+- **After each path build, read the Z of every node** (`BIO ACTORS CLASS=PathNode`). A node
+  that is not 101 above its floor stands on a prop or on a railing, and links only to other
+  such nodes. Move it 60 or more away from the prop, or take the prop's collision away
+  (section 7).
+- **Read the PlayerStart's location too.** A prop on the PlayerStart lifts it by the prop's
+  height, and the build has the row `PlayerStart is not useable`.
+- **A large room needs a ring of nodes,** not one node at each doorway: two nodes more than
+  1200 apart have no path, also with a clear walk between them.
+- **Stairs** made of `Gen_Stairs.stairs` meshes carry paths: one node at the foot, one on the
+  flight, one at the top.
+- **Check the network as a graph.** `nopaths=0` does not say that the network is one piece.
+  Read the `paths` column of `BIO GEOM` and count the parts that have no path between them:
+  the count must be 1. The usual causes of more parts: a lane behind a row of props, a
+  planter in a narrow lane, a node on a prop.
+- **Plan the nodes of a room full of props before the build.** Take the `box` of every mesh
+  from `BIO GEOM` and grow it by 38 (58 for a lane that must be safe). A node and each
+  straight line between two neighbours must stay out of every grown box. The box of a mesh
+  that is turned by 45 degrees, and of a column with a wide capital, is larger than the
+  mesh: take a column as a circle. For a floor with many aisles, make the nodes as a lattice
+  on the aisle lines, drop the ones that fail this test, and import the rest as T3D
+  (section 13).
 
 ## 11. Scripts
 
@@ -408,7 +636,7 @@ the sender.** Actions name their targets by `Label`.
 | --- | --- | --- |
 | `TriggerRadius` (an actor; set `CollisionRadius`, `CollisionHeight`: the default 40 x 40 is smaller than the player) | `MessageTriggerEnter` / `MessageTriggerExit` | the trigger's Label |
 | `TriggerVolume` (a volume, section 5) | `MessageTriggerVolumeEnter` / `...Exit` | the volume's Label |
-| The level starting | `MessageLevelStarted` | `all` (the level's Label is the map's file name, which differs under a test name) |
+| The level starting | `MessageLevelStarted` | `all` (the level's Label is the file name of the bake, which differs under a test name; section 15) |
 | Another script's `ActionSendTriggerMessage` | `MessageTrigger` | that script's Label |
 | A timer (`ActionStartTimer`) | `MessageTimerExpired` | the Label of the script that owns the timer |
 | A switch or other reactive object used | `MessageRAReacted` | the object's Label |
@@ -448,7 +676,7 @@ BIO SET Script0.ActionIf0.ActionWait0.ActionRandomNumber0 minimum=1 maximum=3
   action; or `BIO SELECT Script0`, `BIO EXPORT FILE=... SELECTED` and read the text.
 - A script with many actions is quicker to write as T3D (section 13).
 
-**The actions you need most** (fields in brackets; chapter 22 has all 250):
+**The actions you need most** (fields in brackets; chapter 22 has all of them):
 
 | Work | Actions |
 | --- | --- |
@@ -491,7 +719,7 @@ Read it before you place the object.
 
 | Object | Classes | Must be set | Read |
 | --- | --- | --- | --- |
-| Door | `Doors.<class>`: `MedicalDoor`, `BulkheadDoors`, `HighRentDoor`, ... (26) | nothing: it opens when a pawn comes near. A `Label` if anything refers to it. A PathNode on each side | guide 12 |
+| Door | `Doors.<class>`: `MedicalDoor`, `BulkheadDoors`, `HighRentDoor`, ... | nothing: it opens when a pawn comes near. A `Label` if anything refers to it. A PathNode on each side | guide 12 |
 | Pickup | `ShockDesignerClasses.WrenchPickup`, `PistolPickup`, ... | `ItemClass` of its loot specification (below) | guide 24 |
 | Machine | `PlaceableVendingStation`, `PlaceableHealthStation`, `PlaceableGrowthStation`, `ResurrectionStation`, ... | names of ini sections: `VendingTableName=DeckOneVendingTable1`, `HackInfoName=VendingStationDeck1` | guide 25, 32 |
 | AI | `AggressorSpawner`, `ProtectorSpawner`, and a SpawningManager in the LevelInfo | below | guide 27 |
@@ -499,9 +727,14 @@ Read it before you place the object.
 | Little Sisters | `PlacedGathererVent`, a ProtectorSpawner in the same spawn zone | `SpawnZones`; a path build with the vent in its final place | guide 29 |
 | Corpse | `AggToastyBooty`, `CorpseMaleBooty`, ... | centre 20 above the floor; the ZoneInfo of its zone lists the spawn zone in `SpawnZones` | guide 30 |
 | Security | `SecurityCameraSpawner`, `TurretSpawner`, `SecurityBotSpawner`, `PlaceableSecurityStation` | the type class, `SpawnZones`, `HackInfoName` | guide 31 |
+| Effect | `FXClass.<name>`: `MistLow`, `Drips_Gen`, `Fire_Mid`, `Flies`, ... | nothing | guide 17 |
+| Water | a sheet brush, `FluidVolume`, `CascadingWaterVolume`, the meshes of `Gen_Water` | below | guide 15 |
 
 - **A door** stands in its opening, turned to it, with a frame mesh from `Gen_Doors` around
-  it. The path build puts it on the floor; do not set its height by hand. Map check has a
+  it. The path build puts it on what is below it; do not set its height by hand. Its place
+  is then its `CollisionHeight` minus 1 above that surface: on a bare floor a `MedicalDoor`
+  is at floor + 129 and `BulkheadDoors` at floor + 121. A frame mesh has a threshold, and the
+  door stands on it: a `MedicalDoor` in `Gen_Doors.Medical_Door_Frame` is at floor + 140. Map check has a
   warning `NULL static mesh reference (DT_StaticMesh)` for each door: expected, a door gets
   its model in the game (a viewport and a shot draw it).
 - **A pickup** comes with a loot slot and an empty loot specification. `BIO OBJ <pickup>`
@@ -521,7 +754,8 @@ ACTOR ADD CLASS=AggressorSpawner X=1300 Y=-200 Z=101
 BIO SET AggressorSpawner0 InitialAITypes=(Class'ShockAIClasses.SpawnedMeleeThug') SpawnZones=(MainZone)
 ```
 
-  The LevelInfo's name differs from map to map: take it from the first command. A spawn zone
+  The LevelInfo's name differs from map to map, and a save gives it a new name (the editor
+  saves the map by itself every few minutes): take it from the first command each time. A spawn zone
   is a name, not a BSP zone. `AIArchetypeNames` are sections of `System\Spawning.ini`. Use
   the `ShockAIClasses.Spawned*` classes, never the base classes of `ShockAI`. The bake's log
   then has `Bake: registered AggressorSpawner0 in spawn zone 'MainZone' ...`.
@@ -529,16 +763,123 @@ BIO SET AggressorSpawner0 InitialAITypes=(Class'ShockAIClasses.SpawnedMeleeThug'
   (`VendingTableName`, `HackInfoName`, `AIArchetypeNames`, loot table names). Copy them from
   the object's guide document or from `System\LootTables.ini`, `Hacking.ini`, `Spawning.ini`.
 
+**Effects** (mist, drips, fire, flies, bubbles) are ready-made emitter classes of the package
+`FXClass`. `BIO ASSETS KIND=Emitter SEARCH=<words>` finds one; guide 17 says which one fits
+where.
+
+```
+BIO ASSETS KIND=Emitter PACKAGE=FXClass SEARCH=mist
+ACTOR ADD CLASS=FXClass.MistLow X=1152 Y=0 Z=-58
+```
+
+- An effect shows in a shot only with `REALTIME=1` (section 14).
+- The place is the middle of the effect. `MistLow` at floor height fills a room of 640 x 448
+  to the ceiling; 32 below the floor it is a low layer; 58 to 66 below the floor it is a thin
+  haze, right for a hall.
+- `DrawScale` does not change the size of an effect. Choose another class: `Fire_LargeFlame`
+  is about 600 wide, `Fire_Mid` fits a barrel. `DustHanging_400x400` reads as thick smoke in
+  a hall; `Rec_DustMotes` is the fine dust.
+- An effect that stands below the floor does not count as an actor outside the map.
+
+**Falling water** is a water mesh, a splash and a volume that joins them. Guide 15 has the
+whole recipe, which also puts a puddle mesh at the foot (`Gen_Water.RoundPuddle`: 185 x 163,
+pivot in the centre; keep it out of the wall). The three parts that must be right:
+
+```
+STATICMESH ADD NAME=Gen_Water.wallsheet_alt X=-512 Y=200 Z=112
+BIO SET StaticMeshActor12 Rotation=(Yaw=49152)
+ACTOR ADD CLASS=FXClass.WaterSplash_Small X=-498 Y=200 Z=2
+BIO BRUSH Cube Height=384 Width=224 Breadth=48
+BRUSH MOVETO X=-488 Y=200 Z=192
+BRUSH ADDVOLUME CLASS=CascadingWaterVolume
+BIO SET CascadingWaterVolume0 WaterMesh1=StaticMeshActor'myLevel.StaticMeshActor12' WaterSplashEffect=WaterSplash_Small'myLevel.WaterSplash_Small0'
+```
+
+- The block is for the wall at X=-512 of a room 384 high: the sheet lies on the wall, the
+  splash is at its foot, the volume holds both. `wallsheet_alt` on a wall at low X has yaw
+  49152: it does not follow the rule of the wall meshes (section 8).
+- The reference to the splash has the splash's own class in front, not `Emitter`.
+- The pivots of the water meshes: `WallSheet` bottom centre (256 wide, 512 high);
+  `wallsheet_alt` and `Cascade_512` middle (from 241 below the pivot to 272 above it);
+  `SmallStream` top (it hangs 527 down: Z = ceiling - 15); `Drips` and `DripsSparse` reach
+  from 200 below the pivot to 315 above it. `FX_waterfall` is 2550 high: `DrawScale=0.25`
+  makes a fall of 640.
+- A water mesh behind another mesh is hidden. Water meshes are almost invisible in an unlit
+  shot and in the dark: judge them with `MODE=lit REALTIME=1`, near a light.
+
+**A pool** is a pit, a water surface and a volume. The surface is a sheet brush that faces up.
+`BIO BRUSH Sheet` with `BRUSH ADD` makes a sheet that faces down, and no verb turns a brush
+over: write the sheet as T3D text (section 13). This one is 256 x 256, in a pit 32 deep, 8
+below the floor around it:
+
+```
+Begin Actor Class=Brush Name=PoolWater
+    CsgOper=CSG_Add
+    PolyFlags=8
+    Location=(X=1344.000000,Y=192.000000,Z=-8.000000)
+    Begin Brush Name=PoolWaterModel
+       Begin PolyList
+          Begin Polygon Texture=Gen_WaterSurface.CalmWater_LowRef Flags=8
+             Vertex   -128,+128,0
+             Vertex   -128,-128,0
+             Vertex   +128,-128,0
+             Vertex   +128,+128,0
+          End Polygon
+       End PolyList
+    End Brush
+    Brush=Model'myLevel.PoolWaterModel'
+End Actor
+```
+
+The pit, the import of that text, and the volume:
+
+```
+BIO BRUSH Cube Height=32 Width=256 Breadth=256
+BRUSH MOVETO X=1344 Y=192 Z=-16
+BRUSH SUBTRACT
+BIO IMPORT FILE="C:\work\pool_water.t3d"
+BRUSH ADDVOLUME CLASS=FluidVolume
+BIO BUILD GEOMETRY BSP
+BIO SURFS BRUSH=PoolWater
+```
+
+- The order of the four vertices makes the sheet face up: the last command shows `normal`
+  `0,0,1` and the flag `NotSolid`.
+- The pit is a subtracted box below the floor. A depth of 32 is a step that AI can walk.
+- The volume has the shape of the pit (the builder brush is still there). It needs no
+  property.
+
+**Rubbish and damage** make a room look used: `Gen_Crap` (`Trash_Pile`, `Trash_Pile_Barrier`,
+`newspaper_old_06`, `crap_documents`), `Gen_BattleDebris` (`BrokenGlassA`, `GlassDust`,
+`marble_ceiling_damage`: a bright hole in a ceiling, pivot 31 below the ceiling),
+`Gen_Decor` (`Beer_Bottle`, `Cigarette_butt`, `suitcaseopen`, `Hanging_Wires`). A decal mesh
+with a cut-out material (`Med_signs.Graffiti_AboveAll`) is a black rectangle in a lit shot
+where no light reaches it: `bUnlit=True` with `ScaleGlow=0.8` draws it right. How the game
+draws either form is not tested.
+
 ## 13. T3D text
 
 T3D is the text form of actors. Use it to add many actors in one step (a room's props, a
 row of lights, a whole script), and to read the map back as text.
+Rules of the two verbs: document 40.
 
 ```
 BIO IMPORT FILE="C:\work\side_room.t3d"
 BIO EXPORT FILE="C:\work\map.t3d"
 BIO EXPORT FILE="C:\work\sel.t3d" SELECTED
 ```
+
+**Bulk work goes through T3D.** A program of your own that writes the blocks of a stage
+(the props of a floor, its lights, its PathNodes) and one `BIO IMPORT` places some hundred
+actors in seconds. Three habits make it safe:
+
+- Give every block a name with a prefix of your own and a number (`ds1m12`, `ds3l40`): the
+  editor keeps a name that is free, and `BIO ACTORS NAME=ds3*` finds your actors later.
+- Describe a wing of the map one time in its own coordinates (along the wing, across it,
+  the front), and turn it by quarter turns for the other wings: each actor's yaw gets a
+  multiple of 16384.
+- Place meshes by their footprint (section 8), with the six numbers of each mesh in a table
+  of your program.
 
 **The file** is `Begin Map`, actor blocks, `End Map`. The blocks of this section are one
 piece of work: a side room at Y 384 to 896 that opens into a room whose wall is at Y=384,
@@ -576,7 +917,8 @@ A property that you leave out has the class's value.
 - **Leave out** what the editor makes: `Level`, `Region`, `PhysicsVolume`,
   `StaticMeshInstance`, `PathList(n)` (the importer does not read these five), and `Base`,
   `ColLocation`, `bLightChanged`, `bSelected`, a probe's `Cubemap`. Text that the editor
-  exported has these lines; you write none of them.
+  exported has these lines; you write none of them. Exported text of selected actors ends
+  with a `Begin Surface` block: the importer does not read it.
 - **`Class=`** is the class name; the class must be loaded (`BIO OBJ Class'Package.Name'`
   loads one). A block whose class is not loaded fails the whole import, unless you add
   `PARTIAL`.
@@ -592,11 +934,11 @@ A property that you leave out has the class's value.
   blocks are reported as `ignored`.
 - The new actors are the selection after the import.
 
-**`Label` is not in exported text.** The importer reads a `Label="..."` line, and you write
-one for every actor that needs a Label. The exporter does not write the line: a
-text that the editor exported has no Labels, and neither has a duplicated actor. After you
-import exported text, or duplicate an actor, set the Labels again with `BIO SET`, and check
-the `label` column of `BIO ACTORS`.
+**`Label` is in the text.** An actor with a Label has a `Label="..."` line, in your text and
+in a text that the editor exported. An imported or duplicated actor has the Label of its
+source, so two actors of the map can then share one Label. Give the copy its own Label with
+`BIO SET` when an action must reach one actor only, and check the `label` column of
+`BIO ACTORS`.
 
 **A script** is an actor block with an object block for each action, before the line that
 names it. A reference to an object of the same actor needs only its name:
@@ -754,7 +1096,7 @@ build ran". Read:
 | `errors=`, `warnings=` and the table `step`, `type`, `actor`, `message` | 0, or only rows you can explain |
 | `zones=` | your zones plus 1 |
 | `outside=` | 0: no actor (but brushes, volumes, movers) is in zone 0 |
-| `nopaths=` | 0 |
+| `nopaths=` | 0 after a path build. A PlayerStart is a navigation point too: a map with a PlayerStart and no PathNode has 1 |
 | `reachspecs=` | above 0 once the map has two nodes |
 | `info` rows of the lighting step | `unsupported materials=0`; a `Cubemap bake:` row for each probe |
 
@@ -790,11 +1132,30 @@ from where the camera looks; `X= Y= Z=` with `TARGET=x,y,z` looks from a place a
 `MODE=zone` the zones, `MODE=top` a flat view. Read the numbers before the picture:
 
 - `zone=0` with a dark picture: the camera is in the solid. Move it.
-- `dark=` near 100 in a lit room: no light reaches it, no ambient, or no lighting build.
-- `BIO DESELECT` first: selected actors are tinted green in the picture.
+- `dark=` near 100 in a lit room: no light reaches it, or no lighting build.
+- `BIO DESELECT` first: selected actors are tinted green in the picture, selected surfaces
+  blue.
+
+- **`MODE=lit REALTIME=1 SHOW=Backdrop` is the shot that is nearest to the game.**
+  Without `REALTIME=1` a pane of glass is drawn as a closed surface, and effects and moving
+  water do not show. Without `SHOW=Backdrop` a Fake Backdrop surface shows nothing of the
+  sky.
+- `MODE=unlit` is the shot for places and fronts: every mesh shows, whatever the light.
+  Water meshes are the exception: they need `MODE=lit` and a light.
+- `ACTORS=hide` hides the meshes too, not only the icons.
+- **Do not judge the ambient light of a zone from a shot.** With the retail values
+  (section 6) the ambient adds almost nothing to the picture, and a multiplier above 3 adds
+  no more than 3 does. A brighter ambient colour makes the shot brighter; what it does in
+  the game is not tested. Light a room with lights.
+- Two shots from one place, before and after a change, show what the change did. Keep the
+  arguments of the view in a file.
 
 Take one shot from the PlayerStart, one of each room from a corner at eye height (Z = floor
 + 120), and one of each thing you placed for a purpose. Open the PNG and look at it.
+`ACTOR=PlayerStart0` is a shot **of** the PlayerStart, from behind it. The shot **from** it,
+as the player sees the map at the start, is `X= Y= Z=` of its location with `PITCH=0` and
+`YAW=` of its rotation. Without `FOV=` a shot has the field of view of the viewport (75 in a
+new session).
 
 **6. Fix and repeat.** `TRANSACTION UNDO` for the last step, `BIO RESTORE` for more.
 
@@ -807,9 +1168,19 @@ Take one shot from the PlayerStart, one of each room from a corner at eye height
 | `May be too close to other navigation points` | two nodes at one place |
 | `nopaths=` above 0 | a node that no walk reaches: a step above 32, a gap, a door without nodes |
 | A mesh is black in a shot | no lighting build since it was placed; `MaxLightsStatic=0`; no light in reach |
-| A room is black | no ZoneInfo in its zone, or no ambient colour |
+| A room is black | no light reaches it (the ambient alone does not light a room in a shot) |
+| A window is a closed grey surface | the shot has no `REALTIME=1` |
+| A window shows black where the sky must be | the shot has no `SHOW=Backdrop`; no Fake Backdrop flag behind the window; no sky box |
+| An effect or falling water is not in the shot | no `REALTIME=1`; water also needs `MODE=lit` and a light near it |
+| A sign or decal is a black rectangle | no light reaches it: `bUnlit=True` |
+| A PathNode is higher than 101 above the floor | it stands on a prop (section 10) |
+| `PlayerStart is not useable` | a prop stands on the PlayerStart |
+| `Node side limit reached` | a very large floor or ceiling polygon (section 5) |
+| `Failed to load` / `Missing Class` after `MAP LOAD` | the map needs a package that the editor does not have (section 2) |
 | A brush you made is not in the plan | not in the geometry: `BIO BUILD GEOMETRY BSP` (or `--brushes`) |
 | `ERR ... has no surface` | the polygon is covered or cut away; list the brush with `POLY SELECT BRUSH=` |
+| The bake's log has `LevelInfo.Label '<name>' is set in the map`, and the name is not the one you want | the map holds a level `Label`: `BIO SET <LevelInfo> Label=None`, then the file name of each bake is the name (section 15) |
+| The bake's log has `Bake: left <actor> out of ...` | the map held a registration that is no longer right (the spawner was deleted, or its `SpawnZones` changed): nothing to do, the baked file is right |
 
 ## 15. Save and bake
 
@@ -832,6 +1203,20 @@ BIO LOG 2000 FIND="Bake:"
 - Read the log lines of the bake: `BIO LOG 2000 FIND="Bake: WARNING"` must find nothing.
   The lines `Bake: registered ...` name each spawner, vent and corpse that the bake put into
   the spawning manager.
+- **The log is the log of the whole session,** and `FIND="Bake:"` also finds the
+  `Cubemap bake:` lines of every lighting build. Read `lines=` of `BIO LOG 1` before the
+  bake. After the bake, use only the rows with a larger `line`.
+- **A bake leaves the open map as it was.** What a bake works out is in the baked file
+  only: the registrations in the spawning manager, the level's `Label`. `BIO OBJ` of the
+  manager and of its spawn zone has no `AggressorSpawners(n)` row before or after a bake,
+  and `changed=` stays 0. Each bake works these values out again, so each bake has all its
+  `Bake: registered` lines.
+- **The level's `Label` is the file name of the bake,** in small letters: the log has
+  `Bake: synthesized LevelInfo.Label 'mymap'`. A script that waits for the level by its
+  name (`TriggeredBy=MyMap`) runs only in a bake with that file name. To give the level one
+  name in every bake, set it: `BIO SET <LevelInfo> Label=MyMap`. The log of each bake then
+  has `Bake: LevelInfo.Label 'MyMap' is set in the map`. `Label=None` takes it out again;
+  the `label` column of `BIO ACTORS CLASS=LevelInfo` shows what the map has.
 - Putting the map into the game and playing it is a person's step (guide 18, "Deploy a
   baked map"). Say what to look at: the PlayerStart, each script's trigger, each door.
 
@@ -840,13 +1225,10 @@ BIO LOG 2000 FIND="Bake:"
 | Fault | What you do |
 | --- | --- |
 | the path build carries away a navigation point over the world origin | keep nodes 128 units from X=0, Y=0 |
-| exported T3D text and duplicated actors have no `Label` | write Labels in your own text; set them again after an export + import or a duplicate |
-| `BIO CHECKPOINT` with the name of the checkpoint that you restored last: every later save and checkpoint fails | give each checkpoint a new name. After the fault: `BIO BUILD LIGHTING`, then save or checkpoint under another name |
-| `BIO OBJ` shows `-` as the category of some editable properties | `BIO SET` is the test; the fields of an action are its first rows |
-| `BIO OBJ` and `BIO SET` have a property whose name ends in `_<number>` without the `_` (`WaterMesh_1` is `WaterMesh1`) | use the name that `BIO OBJ` shows |
-| `BIO OBJ` of a static mesh does not give its size | add the mesh, read its box with `BIO GEOM`, then move it |
+| a map or package file that you changed with another program while the editor is open | load the file again (`MAP LOAD`, `OBJ LOAD`) before other work on it. A save of the content that was read from the old file can fail: its texture data was in the old file |
 | with `--json`, the `selected=` line of `POLY SELECT BRUSH=` is the last row of `rows` | skip a row that has no `normal` |
 | after a full build, `lightchanged=` of `BIO LEVEL` counts the map's CubemapProbes | a count equal to the number of probes is a clean build |
+| a `MAP LOAD` that fails (no such file) leaves the open map without its file name and with `changed=0` | save the open map again with `MAP SAVE FILE=` |
 | `LIGHT APPLY` can crash the editor | `BIO BUILD LIGHTING` |
 | no verb for the Group browser's check marks | `Group=` with `BIO SET`; a new group is shown |
 | no playtest verb | end with a bake |
@@ -855,6 +1237,8 @@ When you meet a fault that is not in this table: say what you sent, what came ba
 you expected, with the `LOG` lines. Do not work around it without a word.
 
 ## 17. Verb sheet
+
+Document 40 has the full rules of each verb.
 
 | Work | Verbs |
 | --- | --- |

@@ -89,7 +89,10 @@ The door frames are static meshes in the `Gen_Doors` package. See
 4. Move the door sideways to the centre of the opening.
 5. Press F4 and set `Label` to a name that no other actor uses, for example `LabDoor`.
    Scripts, keypads and switches find the door by this Label.
-6. Run Build > Rebuild AI Paths. The path build puts the door on the floor below it.
+6. Run Build > Rebuild AI Paths. The path build puts the door on the floor below it. The
+   door's location is then its `CollisionHeight` minus 1 above the floor: 129 units for a
+   `MedicalDoor`, 121 units for `BulkheadDoors`. A door inside a frame mesh stands on the
+   threshold of the frame, which is a little higher than the floor.
 7. Check the door against its opening and its frame in the viewports. If the height does not
    fit, move the frame or change the opening. Do not move the door up or down.
 
@@ -184,7 +187,8 @@ The switch sends `MessageRAReacted` when the player uses it. See the message tab
 [20-Scripting-Basics.md](20-Scripting-Basics.md).
 
 **NOTE:** The `ShockGame` package also has `DoorButtonControl`, a button that opens its door
-without a script. The game's own maps do not use it. Its model is a placeholder cube.
+without a script. A door with such a button does not open when a pawn comes near. The game's
+own maps do not use it. Its model is a placeholder cube.
 
 ## The AI and doors
 
@@ -202,7 +206,9 @@ AI open a door the same way as the player: the door opens when they come near.
 
 A lift is a `ScriptableMover`, not a door. The game's lifts have an `ElevatorDoor` at each
 landing. The lift's script closes and locks the door that the car leaves, moves the car, then
-unlocks and opens the door where it stops. Example 12 in
+unlocks and opens the door where it stops. The buttons of a lift are the classes
+`ElevatorButton` and `ElevatorCallButton`. A script that `MessageRAReacted` starts, with the
+button's Label in `TriggeredBy`, runs the lift. Example 12 in
 [23-Scripting-Examples.md](23-Scripting-Examples.md) shows that script. For movers, see
 "Movers" in [09-Actors-and-Properties.md](09-Actors-and-Properties.md).
 

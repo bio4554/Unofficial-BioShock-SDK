@@ -68,6 +68,9 @@ machine can be hacked are built into the classes. You do not set them.
 | Power to the People | `PlaceableWeaponUpgradeStation` | Nothing |
 | Vita-Chamber | `ResurrectionStation` | `StaticMesh`, `Label`, and a script that activates it |
 
+Three classes look like machines and are decoration only: `BrokenVendingMachine`,
+`VendingMachineBooby` (a trap) and `AnimatedSlotMachine`. They sell nothing.
+
 `VendingTableName` is in the Machine category and `HackInfoName` in the Hacking category of
 the Properties window. Both are name fields without a drop-down: type the name. `Label` is in
 the Scripting category.

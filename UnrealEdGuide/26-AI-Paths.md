@@ -35,6 +35,7 @@ Rules for placement:
 | Place nodes on the floor, not in the air. | The build drops each node to the floor and traces walks between nodes. |
 | Keep nodes within 1200 units of a neighbour. | The build never links two nodes that are farther apart. |
 | Place a node on each side of every doorway. | The build must see a clear walk through the opening. |
+| Give the AI a route that it can walk. | The build links two nodes only when a creature can walk from one to the other. A step can be up to 32 units high. The AI does not jump. The build does not link across a counter, a crate or a drop that is higher than a step. Use stairs and ramps between floor levels. |
 | Place nodes where a creature can stand. | A node inside a wall or a mesh gets no links. |
 | Give wide creatures room. | A link is usable by a creature only if its size class fits along the whole link. |
 
@@ -49,6 +50,7 @@ The build tests each link against three size classes. A link stores which classe
 A corridor that is narrower than 140 units has no links for wide creatures. A door opening
 that is lower than 172 units has no links for tall or wide creatures.
 The full cylinder height is twice the half-height: 128 units for Small and 172 units for Tall and Wide.
+A Big Daddy needs the Wide class. Splicers use the other two classes.
 
 ### Navigation point properties
 
@@ -78,7 +80,7 @@ Rules for placement, taken from the game's own maps and from the build:
 | Rule | Reason |
 | --- | --- |
 | Place a flying node 200 to 250 units above each ground node in open areas. | The game's maps carry one flying node above most ground nodes, at that height. A ground node links to a flying node only when it is inside the flying node's collision radius. Keep the flying node above the ground node, not beside it. |
-| Keep flying nodes 150 units or less apart, or raise their `CollisionRadius`. | Two flying nodes link only when the distance between them is less than the sum of their collision radii. The default radius is 80 units. With `CollisionRadius` set to 256, nodes link at up to about 500 units. |
+| Keep flying nodes 150 units or less apart, or raise their `CollisionRadius`. | Two flying nodes link only when the horizontal distance between them is less than the sum of their collision radii. The default radius is 80 units. With `CollisionRadius` set to 256, nodes link at up to about 500 units. Values from 128 to 256 are usual. The limit of 1200 units between ground nodes does not apply to flying nodes. |
 | Keep a clear line between neighbours. | The build links two flying nodes only when nothing blocks the line between their centres. |
 | Keep the height difference between neighbours under 170 units. | The build links two flying nodes only when their collision cylinders overlap in height. The default height is 100 units. |
 | Add nodes in high rooms and shafts. | The game's maps place nodes 400 to 650 units up in tall halls. |
@@ -115,6 +117,16 @@ Run Build > Rebuild AI Paths and bake again.
 Right-click the caption bar of a viewport, open the **View** submenu and click **Show
 Paths**. Links draw as lines between the nodes. A node without lines has no link. Move it
 or add a node between it and its neighbour, then build again.
+
+The colour of a line shows who can use the link:
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Wide enough for a Big Daddy. |
+| Blue | For splicers only. |
+| Red | Not usable. |
+| Purple | For the player only. |
+| Yellow | A forced link (`ForcedPaths`). |
 
 ### Review the paths
 

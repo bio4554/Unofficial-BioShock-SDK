@@ -96,6 +96,19 @@ selected most recently.
 Opening a package loads only its header and the objects you look at. Use
 Edit > Load Entire Package to load every object of the package.
 
+### Find a material with the Content Browser
+
+The Content Browser lists the materials of every package. You do not open a package first.
+
+1. Click View > Show Content Browser.
+2. Select a folder in the folder tree, or All Content.
+3. Click the Materials filter button in the toolbar of the Content Browser.
+4. Type a part of the material name or of the package name in the Search box.
+5. Double-click a material to make it the current material. The Texture browser then shows
+   the material in its package.
+
+See "The Content Browser" in [03-Interface-Tour.md](03-Interface-Tour.md).
+
 ### The context menu on a material
 
 Right-click a thumbnail to open the context menu. The menu has Properties, Duplicate,
@@ -129,6 +142,11 @@ apply the current material with these mouse actions in a viewport:
 | Ctrl + Alt + left click on a surface | Applies the current material and copies the texture alignment of the last picked surface |
 | Alt + right click on a surface | Picks the surface's material and makes it current |
 | Surface right-click menu > Apply Texture | Applies the current material to the selected surfaces |
+| Right-click a material in the Content Browser > Apply to Selected Surfaces | Applies that material to the selected surfaces |
+| Drag a material from the Content Browser onto a surface in the 3D viewport | Applies that material to the surface, or to all selected surfaces if the surface is selected |
+
+To find the material of a surface in the content library, right-click the surface and click
+the Find in Content Browser command.
 
 Alignment, pan, rotation and scale of the material on a surface are in the Surface
 Properties window (F5). See [07-BSP-Geometry.md](07-BSP-Geometry.md).
@@ -147,6 +165,11 @@ actor:
 6. Click the Use button on the array element.
 
 An empty Skins element keeps the mesh's own material for that section.
+
+As an alternative, drag a material from the Content Browser onto the actor in the 3D
+viewport. The part of the mesh under the cursor gets the material: the BioShock editor
+fills the Skins element of that section. See "Drag an asset into a viewport" in
+[03-Interface-Tour.md](03-Interface-Tour.md).
 
 ## The material class tree
 
@@ -463,6 +486,7 @@ material in your own package later, every map that uses it loses the reference.
 
 ## Related documents
 
+- [03-Interface-Tour.md](03-Interface-Tour.md)
 - [04-Viewports-and-Navigation.md](04-Viewports-and-Navigation.md)
 - [07-BSP-Geometry.md](07-BSP-Geometry.md)
 - [09-Actors-and-Properties.md](09-Actors-and-Properties.md)

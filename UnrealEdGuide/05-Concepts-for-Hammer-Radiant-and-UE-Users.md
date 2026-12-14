@@ -161,6 +161,12 @@ A map refers to a library object by its path. A saved map does not copy the obje
 map does. See [10-Static-Meshes.md](10-Static-Meshes.md) and
 [13-Materials-and-Textures.md](13-Materials-and-Textures.md).
 
+The Content Browser shows every package of the content library, as the Content Browser of
+Unreal Engine 4/5 shows the `.uasset` files. Its folders sort the packages by subject. They
+are not folders on disk. There is also one browser for each asset type, which shows the
+packages that are loaded. See "The Content Browser" in
+[03-Interface-Tour.md](03-Interface-Tour.md).
+
 ## Textures, materials and shaders
 
 In Source a `.vmt` material names a `.vtf` texture and a shader. In Unreal Engine 4/5 a
@@ -249,6 +255,7 @@ of at least 4 units. Off-grid brushes cause BSP errors. See
 | Level container | `.vmf` source, `.bsp` output | `.map` source, `.bsp` output | `.umap` | `.unr` saved map and `.bsm` baked map |
 | Content container | `.vpk`, loose files | `.pk3` | `.uasset` per object | `.pkg` package with groups |
 | Object reference | File path | File path | Asset path | `Package.Group.Object` |
+| Asset browser | Texture and model browsers | Texture and entity windows | Content Browser | Content Browser, and one browser for each asset type |
 | Material | `.vmt` | `.shader` script | Node graph | `Shader` object with texture slots |
 | Placed object | Entity | Entity | Actor | Actor |
 | Detail geometry | Props, func_detail | Brushes, models | Static meshes | Static meshes from the library |

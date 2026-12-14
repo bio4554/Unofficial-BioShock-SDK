@@ -70,27 +70,27 @@ They work anywhere, but start with the general classes.
 |---|---|---|
 | `BubblesA` | A steady rise of bubbles | Flooded rooms and under water. The most placed effect in the game |
 | `BubblesRising` | A taller rise of bubbles | Deep water, vents, leaks under water |
-| `Bubbles_512x_128`, `FishBubbles` | Bubble variants: a wide sheet, a small trail | Wide vents; fish tanks |
+| `Bubbles_512x128`, `FishBubbles` | Bubble variants: a wide sheet, a small trail | Wide vents; fish tanks |
 | `BrineOmni` | A medium cloud of floating specks. The look of the ocean floor | Rooms and zones that are in the ocean, usually seen through a window |
-| `BrineSparse_1024x_512` | The same specks, far fewer of them | Large ocean spaces where one dense cloud is too much |
+| `BrineSparse_1024x512` | The same specks, far fewer of them | Large ocean spaces where one dense cloud is too much |
 | `WaterSplash_Small`, `WaterSplash_SmallPP`, `WaterSplashSpray_Small` | A horizontal line of splashes at the foot of falling water. The three differ in colour, speed and height | On the floor at the foot of a cascade or wall sheet. See "Place falling water" in document 15 |
 | `Splash_Trickle`, `Splash_SmallStream` | Smaller splashes | At the foot of a thin leak or stream |
 | `FoamIntro` | A wide horizontal line of water foam | At the foot of a waterfall or cascade |
 | `Foam_Gen` | The same foam, not as wide | At the foot of a narrower cascade |
 | `Splash_Foam` | Foam as wide as `Foam_Gen`, with bigger splashes | At the foot of a heavy cascade |
 | `Drips_Gen` | Drips that fall from the actor | Ceilings and pipes. Put the actor at the drip source |
-| `WaterDripSplash`, `WaterDrip_256`, `WaterDrip_512` | Drips with a splash where they land, in two fall heights | Ceilings over a floor or a puddle |
+| `WaterDripSplash`, `WaterDrip256`, `WaterDrip512` | Drips with a splash where they land, in two fall heights | Ceilings over a floor or a puddle |
 
 ### Steam, mist and dust
 
 | Class | What it looks like | Where to put it |
 |---|---|---|
 | `Steam_LightRising` | A small rising cloud of steam | Pipes, vents, machines |
-| `EngSteam_1` | A large rising cloud of steam | Big vents and machine rooms |
+| `EngSteam1` | A large rising cloud of steam | Big vents and machine rooms |
 | `Eng_CoreSteamJet` | A small, fast, dark jet of steam | A burst pipe or valve. Rotate the actor to aim the jet |
 | `SteamLeakSmall`, `SteamLeakBig`, `SteamLeakTiny` | Leak jets in three sizes | Pipe joints and valves |
 | `MistLow` | A short, wide bed of mist with some movement. One actor covers about 512 by 512 units, 256 units high | Floors, water surfaces, cold rooms. Place one per 512 units of floor and add more where the mist thins out |
-| `DustHanging_400x_400` | Hanging dust that drifts slowly | Rooms with a beam of light through them |
+| `DustHanging_400x400` | Hanging dust that drifts slowly | Rooms with a beam of light through them |
 | `Int_DustMotes`, `Rec_DustMotes` | Finer dust | Quiet interiors |
 
 ### Fire
@@ -101,7 +101,7 @@ They work anywhere, but start with the general classes.
 | `Fire_Mid` | A medium fire | Small fires, burning furniture |
 | `Fire_LargeFlame` | A tall flame without the extras of `Fire_Big` | Where flame is wanted but not the full effect |
 | `FlameJet` | A jet of flame | A burst gas pipe. Rotate the actor to aim it |
-| `EmberFloat_50x_50`, `Rec_GrateEmbers` | Floating embers | Above a fire or a grate |
+| `EmberFloat_50x50`, `Rec_GrateEmbers` | Floating embers | Above a fire or a grate |
 
 `Fire_Big`, `Fire_Mid` and `FlameJet` are damage emitters. They burn the player and anything
 else that touches them. Their damage settings are in the actor's `SimpleDamageData` property.

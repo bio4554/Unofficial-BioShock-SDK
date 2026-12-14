@@ -32,6 +32,7 @@ document is not clear. The other documents use these terms with exactly these me
 | `Catalog.bdc` | The index of the bulk content. It maps each texture to a `.blk` file, an offset and a size. An externalized bake writes a merged copy. |
 | closure | The set of every object that a map references, directly or through another object. The bake embeds the closure. |
 | commandlet | One command of `UCC.exe`, for example `make` or `batchexport`. `ucc <commandlet> <parameters>` runs it. See [35-UCC-Commandlet-Reference.md](35-UCC-Commandlet-Reference.md). |
+| Content Browser | The browser that lists every asset of the content library and of your own packages in folders, without loading the packages. See [03-Interface-Tour.md](03-Interface-Tour.md). |
 | content library | The decooked packages in `<SDK folder>\Content\`. They hold the game's shared meshes, textures, materials and sounds. |
 | corpse | A placed `Booty` actor. See [30-Corpses.md](30-Corpses.md). |
 | CSG | Constructive solid geometry: the add, subtract, intersect and deintersect operations of the brushes. |

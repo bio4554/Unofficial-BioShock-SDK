@@ -65,8 +65,9 @@ the Bot Shutdown Panel and the Little Sisters. They have no puzzle to set.
 2. In the Hacking category, click `HackInfoName` and type the full section name, for example
    `HealthStationDeck1`. There is no drop-down. Type the name exactly as it appears in
    `System\Hacking.ini`, without the brackets.
-3. Leave `bCanBeHacked`, `CanBeHacked` and `HackPurchaseOptionEnabled` at their defaults. The
-   game's own maps never change them.
+3. Leave `bCanBeHacked`, `CanBeHacked` and `HackPurchaseOptionEnabled` at their defaults.
+   `CanBeHacked` set to False on a camera spawner or a turret spawner makes an actor that the
+   player cannot hack. See [31-Security.md](31-Security.md).
 
 The sections are named `<Kind>Deck<N>`. `Kind` is `HealthStation`, `VendingStation`,
 `CraftingStation`, `SecurityCrate`, `Keypad`, `Turret`, `SecurityCamera` or `SecurityBot`. `N`
@@ -90,6 +91,8 @@ For custom maps, configure the manager settings for placed bots and alarm bots:
    all three to the same section, for example `SecurityBotDeck2`.
 
 The scripted tutorial bot has `HackInfoName=FirstBotHack` on its spawner, in the SecurityBot category.
+Its class is `ShockAIClasses.SpawnedMedicalFirstSecurityBotA`. A bot of this class does not explode
+after a failed hack and has no buy-out.
 Outside that tutorial, the spawner setting's effect and its precedence over manager settings are unverified.
 Do not rely on a general spawner override. See [31-Security.md](31-Security.md#hacking).
 

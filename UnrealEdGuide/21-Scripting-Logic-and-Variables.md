@@ -615,7 +615,7 @@ The door, AI, quest, effect-context and player actions are in
 | `ActionCinematicEnter`, `ActionCinematicExit` | Enters or leaves cinematic mode and hides or shows the HUD. | none | `Enter cinematic mode` / `Exit cinematic mode` |
 | `ActionCinematicFadeView` | Fades the view to a colour and back. The script waits until the fade ends. `bIsGameCritical` is False by default. | `fadeStart`, `fadeEnd` (colours), `fadeAlphaStart` (0), `fadeAlphaEnd` (1), `Duration` (2), `holdDuration`, `bRestoreFadeControl` (True) | `Fade view` |
 | `ActionChangeLevel` | Loads another map. Does nothing while the player is dead. | `MapName`, `StartLocationLabel`, `bShowLoadingMessage`, `persist` (True) | `Change level to map <MapName>` |
-| `ActionOpenMenu` | Opens a menu of the game's interface. | `Menu`, `param_1`, `param_2` | `Open menu <Menu>` |
+| `ActionOpenMenu` | Opens a menu of the game's interface. | `Menu`, `param1`, `param2` | `Open menu <Menu>` |
 | `ActionReturnToMainMenu` | Leaves the game to the main menu. | none | `Return to main menu` |
 | `ActionPrintClientMessage` | Prints text on the HUD. Set `MessageType` to `Important`. With an empty `MessageType` the game shows nothing. `bIsGameCritical` is False by default. | `MessageText`, `MessageType` | `Print '<MessageText>' to the HUD.` |
 | `ActionApplyImpulse` | Gives a physics actor a velocity. | `Target`, `Velocity`, `BoneName` | `Apply a velocity of <Velocity> on <Target>.` |
@@ -640,8 +640,8 @@ The door, AI, quest, effect-context and player actions are in
   rows show an object path, not a sentence.
 - Empty and Delete on an array row have no confirmation. The `...` button on an action row
   does nothing.
-- Edit > Copy and Edit > Paste of an actor do not carry its `Label`. Set the Label again after
-  a paste.
+- A pasted or duplicated actor has the `Label` of the original. Give the copy its own Label
+  when the two actors must not share one.
 - `ActionLog` does nothing at run time. The game's own maps never use `ActionFor` or watchers.
   Retail timer examples include `HammerLock`, `HammerUnLock` and `PlasmidJuggler`. See "Timers" above.
   Loops with `ActionWait` are the usual pattern for repeated checks.

@@ -68,7 +68,10 @@ before you start it again.
 
 | Symptom | Cause | Correction |
 | --- | --- | --- |
-| A package does not appear in a browser. | The package is not loaded. | Use the browser's File > Open and select the package from `Content\`. |
+| A package does not appear in a browser. | The package is not loaded. | Use the browser's File > Open and select the package from `Content\`. As an alternative, find an asset of the package in the Content Browser and double-click it. |
+| A package is not in the Content Browser. | The package was copied into `Content\` while the BioShock editor runs, or the file is not on the search path. | Click the Refresh button of the Content Browser. Make sure that the file is in `Content\` and has the `.pkg` extension. |
+| An asset is not in the Content Browser. | The asset is in a map or in a script package. The Content Browser lists the assets of content packages only. | Use the browser of the asset type. |
+| A tile in the Content Browser shows an icon, not a picture. | The thumbnail is not made, or the asset type has no thumbnail. | In the Content Browser, click Thumbnails > Build for the Assets Shown. See "Thumbnails" in [03-Interface-Tour.md](03-Interface-Tour.md). |
 | A browser's Open dialog does not show a package from an older SDK (`.u`, `.utx`, `.usx`). | The dialogs filter for `*.pkg`, the content library extension. | Change the file type in the dialog to "Legacy Packages" or "All Files". Rename the file to `.pkg` to put it on the search path. |
 | A package you saved from a browser is not found by maps. | The file is outside `Content\` or does not have the `.pkg` extension. Only `Content\*.pkg` is on the search path. | Move or rename the file, or save it again into `Content\` with the default `.pkg` extension. |
 | The designer classes or door classes are not in the Actor Class browser. | The content library is missing, or `EditorAutoLoadPackages` under `[Editor.EditorEngine]` in `System\BioShockSDK.ini` does not list the package. | Press Repair library in the SDK Manager, or press Repair SDK install to restore `BioShockSDK.ini`. Then start the BioShock editor again. |
@@ -165,6 +168,7 @@ See [14-Lighting.md](14-Lighting.md) for the lighting model.
 | --- | --- | --- |
 | The player does not start where you expect. | There is no PlayerStart, or it is inside a wall. | Add a PlayerStart actor in open space. Bake again. |
 | AI does not move. | The path network is missing or outdated. | Place PathNodes. Run Build > Rebuild AI Paths. Bake again. |
+| AI does not cross a part of the map. | The path build made no link there: a step higher than 32 units, a drop, or a counter or crate between two nodes. | Show the paths in a viewport. Give the AI a route over stairs or a ramp, and around furniture. See [26-AI-Paths.md](26-AI-Paths.md). |
 | Security bots do not move. | The map has no FlyingPathNodes, or they have no links. | Place FlyingPathNodes by hand and run Build > Rebuild AI Paths. See [26-AI-Paths.md](26-AI-Paths.md). |
 | Ceiling crawlers do not move. | The BioShock editor does not generate a ceiling net. | This is a known limit. |
 | Water looks wrong or does not react. | Water needs the fluid volume and the water materials from the content library. | See [15-Water-and-Fluids.md](15-Water-and-Fluids.md). |
@@ -198,11 +202,12 @@ See [20-Scripting-Basics.md](20-Scripting-Basics.md) for how scripts are wired a
 | Symptom | Cause | Correction |
 | --- | --- | --- |
 | A script never runs. | Its `TriggeredBy` does not match the `Label` of the trigger, or `scriptMessageClass` is not the message the trigger sends, or `enabled` is False. | Compare the two names letter by letter. Check the message class against the table in document 20. Set `enabled` to True. |
+| A level-start script does not run. | `TriggeredBy` names the map, and the baked level has another Label: the map was baked under another file name (Play Map uses `MapName`), or the level has a Label of its own. | Find the line `Bake: ... LevelInfo.Label` in `System\Editor.log`. It shows the Label of the baked level. Open Level Properties (F6) and look at `Label` in the Scripting category: set it to the name that the script waits for, or to `None` to use the file name of each bake. See [20-Scripting-Basics.md](20-Scripting-Basics.md). |
 | A trigger does not fire for a creature. | `TriggeredOnlyByPawns` is False, or `triggeredByFilter` names other Labels. | Set the trigger's fields as described in document 20. |
 | A script runs once and then never again. | The script disables itself, or the trigger is a one-time trigger. | Read the script's last actions for an `ActionSetProperty` that sets `enabled` to False. |
 | An action that reads a variable has no expected result. | The variable might not exist when the action runs. | Check that an earlier action creates the variable with `ActionVariableAssign` or `ActionVariableAssignIfNotExist`. See document 21. |
 | An action does nothing. | The Label in the action's field might match no actor. | Pick the Label from the drop-down on the field, or set the Label on the target actor. |
-| A copied actor lost its Label. | Edit > Copy does not carry the `Label` field. | Set `Label` again on the pasted actor. |
+| An action changes two actors, or the wrong actor. | A pasted or duplicated actor has the `Label` of the original. | Set a different `Label` on the copy. |
 | A condition on a variable is always false. | The variable does not exist when the condition runs, or the field does not show the variable's name. | Check that the field shows the variable's name and that its Use Action button reads Off. Create the variable before the condition runs. See document 21. |
 
 ## UnrealScript compiler

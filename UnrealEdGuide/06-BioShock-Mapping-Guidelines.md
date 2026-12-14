@@ -348,7 +348,7 @@ coming in, so they sit on the exterior walls and windows.
 
 Wall sheets, ledge cascades and small streams need more than the mesh: a CascadingWaterVolume
 around the mesh, a splash emitter from `FXClass.pkg` at the floor, a puddle mesh, and the
-volume's `WaterMesh_1` and `WaterSplashEffect` set to the mesh and the emitter. Every retail
+volume's `WaterMesh1` and `WaterSplashEffect` set to the mesh and the emitter. Every retail
 cascade is built this way. See [15-Water-and-Fluids.md](15-Water-and-Fluids.md).
 
 See [15-Water-and-Fluids.md](15-Water-and-Fluids.md).

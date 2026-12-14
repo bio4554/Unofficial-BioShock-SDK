@@ -249,14 +249,20 @@ A mover is driven with `ActionSendTriggerMessage`.
 The level sends `MessageLevelStarted` when the map starts, and `MessageSavegameRestored` when the
 player loads a saved game in the map. The sender is the level itself. In the game's own maps, a
 level-start script has `scriptMessageClass` = `MessageLevelStarted` and `TriggeredBy` = the level
-name, for example `0-Lighthouse` or `4-recreation`. The level name is the file name of the baked
-map without the extension, unless you type another one in the Bake Map dialog. See
+name, for example `0-Lighthouse` or `4-recreation`. The level name for scripts is the Label of the
+level. The bake sets it to the file name of the baked map without the extension. The Level name
+field of the Bake Map dialog does not change it. See
 [18-Build-Save-Bake-and-Play.md](18-Build-Save-Bake-and-Play.md).
 
+To give the level one name in every bake, set `Label` in the Scripting category of Level
+Properties (F6). The bake then keeps that Label, whatever the file name is. `System\Editor.log`
+has the line `Bake: LevelInfo.Label '<name>' is set in the map`. To use the file name again, set
+`Label` to `None`.
+
 **NOTE:** Play Map bakes the map under the `MapName` from `UnrealEd.ini`, `EdPlay` by default. A
-level-start script with `TriggeredBy` = `MyMap` does not run under Play Map. Use `TriggeredBy` =
-`all`, as some of the game's own level-start scripts do, or set `TriggeredBy` to the Play Map name
-while you test.
+level-start script with `TriggeredBy` = `MyMap` does not run under Play Map, unless the level has
+the Label `MyMap`. Use `TriggeredBy` = `all`, as some of the game's own level-start scripts do, or
+set the level's `Label` as described above.
 
 The game's own maps use level-start scripts to set variables, to preset lights and to open the
 entry doors. They use `MessageSavegameRestored` scripts to restart ambient effects after a load.
@@ -446,9 +452,9 @@ An entry that is `None` is skipped when the script runs. Delete empty entries be
 With several actors selected, the array rows read `...` and cannot be changed. Select one Script
 at a time.
 
-**NOTE:** Edit > Copy and Edit > Paste of an actor do not carry its `Label`. The pasted Script
-has its actions and its `TriggeredBy`, but no `Label`. Set the `Label` again after a paste, on
-Scripts and on triggers.
+**NOTE:** A pasted or duplicated actor has the `Label` of the original. The pasted Script has
+its actions, its `TriggeredBy` and its `Label`. Give the copy its own `Label` when the two
+actors must not share one, on Scripts and on triggers.
 
 ## Testing a script
 

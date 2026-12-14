@@ -57,7 +57,10 @@ library. The table lists the packages a mapper uses.
 `NonPhysicalReactiveObjects`. They are listed as `EditorAutoLoadPackages` under
 `[Editor.EditorEngine]` in `System\BioShockSDK.ini`. Other content library packages, for
 example `FXClass.pkg`, are not loaded at start: use File > Open Package in the Actor Class
-browser. A retail map loads the packages it uses when you open it.
+browser. As an alternative, find the class in the Content Browser and double-click it, or
+drag it into a viewport. See "The Content Browser" in
+[03-Interface-Tour.md](03-Interface-Tour.md). A retail map loads the packages it uses when you
+open it.
 
 **NOTE:** Prefabs are not supported in the BioShock editor. The Prefab browser and the Add Prefab
 menu items do nothing useful.

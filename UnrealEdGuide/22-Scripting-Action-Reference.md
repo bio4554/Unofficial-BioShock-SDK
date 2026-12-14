@@ -72,14 +72,14 @@ Label works like a Radiant `targetname`.
   button of the field.
 - Other drop-downs exist on these fields. `ConceptName` lists the concept names of every
   TrainingScript. `MessageName` of a `TrainingMessageTrigger` lists the training messages.
-  `Slot_1` of `ActionTestFact` lists the predefined facts. `MapName` lists the bathysphere
+  `Slot1` of `ActionTestFact` lists the predefined facts. `MapName` lists the bathysphere
   destinations. `Target` of the AI goal actions lists the labels of pawns and squads. The pose
   `AnimationName` of `ActionSpawnAI` has a drop-down too. A field typed as a class, for example
   `ItemClass`, shows a drop-down of the loaded classes. You type every other name field as
   text.
 
-**NOTE:** Edit > Copy and Paste of an actor does not carry its Label. Set the Label again after a
-paste.
+**NOTE:** A pasted or duplicated actor has the Label of the original. Give the copy its own
+Label when an action must reach only one of the two actors.
 
 ## Doors and keypads
 
@@ -201,16 +201,16 @@ set. The game's own maps use it right after `ActionGiveItemsToPlayer` with the d
 ## Facts
 
 A fact is a small record of something that happened, kept in the game's fact database. A fact has
-three slots: `Slot_1` is a name, `Slot_2` and `Slot_3` are strings and may be empty. The game
+three slots: `Slot1` is a name, `Slot2` and `Slot3` are strings and may be empty. The game
 asserts facts by itself while the player plays (`ApproachedLockedDoor`, `ClipEmpty`,
 `EquippedPlasmid`, `FiredWeapon`, `HackedMachine`, `PlayerHealthLow`, `SavedGatherer`,
 `SecurityCameraSeesPlayer`, `TelekinesisUsed`, and others). The adaptive training system reads them.
 A script can assert or retract its own facts and test them. The database records when a fact was
 first and last asserted and how many times. Facts asserted by a script survive a level change.
 
-All fact actions share the fields `Slot_1` (name), `Slot_2` (string), `Slot_3` (string), inherited
-from the base `ActionFact` (not in the drop-down). The row shows the fact as `(<Slot_1>, <Slot_2>,
-<Slot_3>)` with empty slots left out.
+All fact actions share the fields `Slot1` (name), `Slot2` (string), `Slot3` (string), inherited
+from the base `ActionFact` (not in the drop-down). The row shows the fact as `(<Slot1>, <Slot2>,
+<Slot3>)` with empty slots left out.
 
 **`ActionAssertFact`** — Creates the fact, or re-asserts it (the count goes up and the
 last-asserted time changes). Row: `Assert fact (<slots>) is true`.
@@ -218,7 +218,7 @@ last-asserted time changes). Row: `Assert fact (<slots>) is true`.
 **`ActionRetractFact`** — Removes every fact that matches the slots. Row: `Retract fact (<slots>)`.
 
 **`ActionTestFact`** — Returns yes/no: a matching fact exists. This is a condition: it can sit in
-the `testsOr` of an `ActionIf` and in the `testsAnd` of a training condition. Its `Slot_1` has a
+the `testsOr` of an `ActionIf` and in the `testsAnd` of a training condition. Its `Slot1` has a
 drop-down of the predefined fact names. Row: `Is fact (<slots>) true`.
 
 **`ActionFactDuration`** — Returns a number: seconds since the fact was last asserted (0 when there
