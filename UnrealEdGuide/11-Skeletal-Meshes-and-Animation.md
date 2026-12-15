@@ -36,6 +36,13 @@ sets of the original Unreal Engine. A BioShock mesh does not use it. The list on
 holds the clips of the selected mesh. Each line is one clip, with its number of frames in
 brackets.
 
+The 2007 and Legacy Edition content libraries each combine animation groups
+from all levels in their own game.
+For example, open `Content\NEWPlayerHands.pkg` and look for
+`CS_PlasmidInjection` from Welcome to Rapture. Each level still decides which
+groups the game keeps loaded. See [Spawning AI](27-Spawning-AI.md) for
+`RequiredAnimationGroups`.
+
 | Control | Effect |
 | --- | --- |
 | Package list | Selects a loaded package. Use File > Open to load a package from `Content\`. |
@@ -53,6 +60,18 @@ The Animation menu and the Edit > Linkup items belong to the animation sets of t
 Unreal Engine. They do nothing useful for a BioShock mesh.
 
 ## Prepare the model in Blender
+
+For the experimental Legacy Edition SDK, import into a new package. The
+editor writes a Havok 2012.2 skeleton and normal-blend spline clips. Choose
+unique clip names and use printable ASCII for joint, clip and group names.
+Animation import replaces the clip set, so include every clip you want to
+keep and use the same joint order. A stock Legacy level retains its own
+animation packs when you save or bake it. Adding a clip to the library
+alone will not add it to a stock level.
+
+The Legacy importer has been tested through package save, reload and export.
+Custom clips still need a playtest in the Steam game. Import does not create
+ragdolls, extracted motion, animation events or physics caches.
 
 The importer reads glTF 2.0. Blender exports it directly with File > Export > glTF 2.0. Other
 tools that write glTF 2.0 work the same way. The rules below apply to the file, not to

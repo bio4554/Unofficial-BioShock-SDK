@@ -35,19 +35,23 @@ gives you:
 
 The SDK is not a game. You play your levels on your own copy of BioShock.
 
-- BioShock Remastered is not supported. The SDK reads and writes the 2007 formats only.
+- The editor and compiler each support one game format. See [Setup](02-Setup.md)
+  for the separate Steam Legacy Edition target. Older Remastered builds are unsupported.
 - Native code is not supported. A class that needs a DLL cannot be built.
-- The game's Havok content (animation, skeleton and collision data) is experimental and not
-  documented.
+- Legacy cannot cook new physics data or create custom ragdolls. See the
+  [animation guide](11-Skeletal-Meshes-and-Animation.md) for supported imports.
 
 See [36-Troubleshooting.md](36-Troubleshooting.md) for the full list of known limits.
 
 ## What you need
 
+The paths below use the 2007 layout. For Legacy Edition the editor, compiler
+and library are under `Legacy\`. Both editions share the SDK Manager.
+
 | Item | Description |
 |---|---|
 | The SDK folder | The folder where the installer put the SDK. Default `C:\BioShockSDK`. It holds `System\UnrealEd.exe`, `System\SDKManager.exe`, `System\UCC.exe`, the engine DLLs, the `.ini` files and the `System\*.u` script packages. |
-| The game | A retail install of BioShock (2007, PC). Example: `C:\Games\BioShock`. The disc, Steam and GOG releases of the original game are all correct. BioShock Remastered is not supported. |
+| The game | BioShock (2007) from GOG or Steam, or Steam Legacy Edition build 29852 with English content (experimental). |
 | The content library | The folder `Content\` inside the SDK folder, filled with the decooked content packages (`Gen_Decor.pkg`, `Gen_Doors.pkg`, `Gen_Water.pkg`, ...). The SDK Manager makes it from your own copy of the game at the first setup. |
 
 See [02-Setup.md](02-Setup.md) for the settings that connect these three parts.
@@ -152,8 +156,8 @@ before you build your first level.
   has not been tested on custom maps.
 - The UnrealScript language. [33-UCC-and-Script-Packages.md](33-UCC-and-Script-Packages.md)
   tells you how to compile a package, not how to write one.
-- The game's Havok content: animation, skeleton and collision data. Support for it is
-  experimental and not documented.
+- Havok physics cooking. For skeletons and animation see
+  [guide 11](11-Skeletal-Meshes-and-Animation.md).
 
 ## Related documents
 

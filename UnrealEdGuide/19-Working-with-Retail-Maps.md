@@ -82,6 +82,20 @@ The saved copy is an editing-format map. It holds the map's own geometry and act
 object that also exists in the content library becomes an import. The saved copy therefore
 needs the content library to open.
 
+### Missing scripted animations in a BioShock (2007) bake
+
+SDK 0.1.12 and earlier could drop level-specific clips from shared packages.
+In Welcome to Rapture the camera could move while the player's hands missed
+the plasmid injection. Keep your working copy. After updating the SDK, let
+SDK Manager finish rebuilding the 2007 library, restart the editor, open the
+working copy and bake it again. Rebuilding geometry, lighting or paths alone
+cannot restore a missing clip.
+
+If Check Map for Errors reports missing `AttachTag` targets on markers or
+turnstiles in an old Welcome save, check for the movers named `RisingSplashes`
+and `ShadowsMove`. Older editors removed them on save. Recover missing actors
+from a backup or the original level before baking.
+
 ## Edit the map
 
 You edit a retail map in the same way as your own map:

@@ -1,5 +1,12 @@
 # UCC and Script Packages
 
+The examples below use the 2007 layout. For Steam Legacy Edition 29852,
+select Legacy in the [SDK Manager](02-Setup.md) before compiling, or run
+`Legacy\System\UCC.exe` from its own folder. The ten gameplay packages
+use the script sources embedded in your Legacy install. The game looks in
+`Build\Final\BakedScripts\pc` for its packages. Keep its original Core.U and
+Engine.U. Test replacements in a disposable copy.
+
 This document tells you what `UCC.exe` is, which script packages the SDK has and where
 their sources live, how to compile a script package of your own, how to compile one of the
 game's packages from its exported sources, when the compiler compiles a package again, and
@@ -292,6 +299,16 @@ To export the files again:
 2. Delete the `Classes\` folder.
 3. Run Set up.
 
+Starting with SDK 0.2.0, all ten game packages compile from their
+exported files without edits. Keep the full enum name `Engine.DamageStimuliSet.DamageStimulusType`
+in `ReactiveActor.uc` and the brightness range `editrange(0,5) float` in
+`ActionSetLightProperties.uc`. The compiler also accepts `editrange` on an `int` with
+whole-number bounds.
+
+As in the game, the compiler exports dynamic arrays (`array<T>`) as public even when
+declared `private` or `protected`. This lets `ShockGame` refer to `Action.resolveInfoList`
+when you rebuild `Scripting` and `ShockGame` together.
+
 To compile `ShockGame` from that folder in the SDK Manager: Compile scripts, tick "Show the
 game's and the SDK's packages", select `ShockGame`, press Compile, and confirm. The SDK
 Manager deletes `System\ShockGame.U`, the read-only copy of the game's file, and runs
@@ -318,8 +335,8 @@ Success - 0 error(s), 31 warning(s)
 ```
 
 The warnings are the game's own (`'Player' obscures 'Player' defined in base class`,
-`'localized': Has no effect on arrays of type 'struct'`, unreferenced locals). An unedited
-export compiles to the same code and the same defaults as the game's package.
+`'localized': Has no effect on arrays of type 'struct'`, unreferenced locals). A successful
+compile ends with `0 error(s)` and writes the rebuilt package to `System\`.
 
 To return to the game's package, press Repair SDK install in the SDK Manager, or delete
 `System\ShockGame.u` and press Repair library. Both copy the game's packages into `System\`

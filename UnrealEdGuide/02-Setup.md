@@ -5,12 +5,55 @@ library from your copy of the game, how the SDK folder is organized, how to star
 BioShock editor, and where the BioShock editor writes its log. Read it before you open the
 BioShock editor for the first time.
 
-## Before you start
+## Choose the game
 
-- You have the installer. Its name is `BioShockSDK-<version>-Setup.exe`.
-- You have a retail install of BioShock (2007, PC). The disc, Steam and GOG releases of the
-  original game are all this version. BioShock Remastered is not supported. Example:
-  `C:\Games\BioShock`.
+In SDK 0.2.0, choose BioShock (2007), experimental Steam Legacy Edition,
+or both. Run SDK Manager setup once for each game.
+The **Game** list shows installed SDK targets.
+Switching it changes which files you set up, repair, compile and launch.
+
+| Game | Supported install | SDK workspace | Game folders |
+| --- | --- | --- | --- |
+| BioShock (2007) | GOG or Steam, unmodified game data | Original SDK folder | `Builds\Release` and `Content` |
+| BioShock Legacy Edition (experimental) | Steam build 29852 with English content | `Legacy\` under the SDK folder | `Build\Final\BakedScripts\pc` and `ContentBaked\pc` |
+
+Keep your existing SDK folder on upgrade. Keep installed games selected and
+add the other game if desired. In the Start menu, **SDK Manager** opens 2007
+by default when present. **Legacy Edition SDK** selects Legacy directly.
+Look for **BIOSHOCK LEGACY EDITION - EDITOR** on the Legacy splash screen.
+The manager itself lives in the original `System\` folder even with Legacy alone.
+Each workspace has its own editor, compiler, maps, source, generated content,
+settings, caches and logs. Keep the two sets of files separate even when they
+have the same names. When upgrading from 0.1.12, allow time for the 2007
+content library to rebuild. See [recovering scripted animations](19-Working-with-Retail-Maps.md#missing-scripted-animations-in-a-bioshock-2007-bake).
+
+### Legacy Edition
+
+1. Select Legacy in **Game**, press **Set up** and choose the game folder
+   containing `Build\Final\BioshockHD.exe`. Older GOG Remastered and other
+   executable builds are unsupported. Restore modified retail files first.
+2. Allow space for the content library (about 9 GB), exported sources and
+   working maps. Setup verifies 258 files. It reads 21 maps and 20 English
+   companions, validates 421 library packages and exports the game's scripts.
+   This can take tens of minutes. Check `Legacy\Logs\SDKManager.log` for details.
+3. Use **Launch UnrealEd**. The installer and Legacy setup automatically
+   import the full D3D9 preview shaders when they find an original 2007
+   `Builds\Release\shaders.spk`. They check the saved 2007 game path and
+   registered GOG and Steam installs, even with only the Legacy SDK installed.
+   Existing Legacy shaders are kept. If no verified pack is available, the
+   basic preview shows one texture per material and approximate lighting.
+   Use **Import 2007 shaders** to select the file manually, then restart
+   the editor. Legacy supplies the textures, maps and scripts in both modes.
+   Check the final look in the DX11 game.
+4. Start with a copy of a Legacy map. The 2007 example map belongs only to the
+   2007 editor. Read [baking](18-Build-Save-Bake-and-Play.md) and
+   [script compilation](33-UCC-and-Script-Packages.md) for target differences.
+
+## Before you start with 2007
+
+The remaining instructions use the 2007 layout.
+
+- You have the installer and a supported 2007 game install.
 - You have about 2 GB of free space on the drive where you install. The content library is
   about 900 MB.
 - You have time for the first setup. It reads every map of the game once; the SDK Manager shows
@@ -25,11 +68,11 @@ BioShock editor for the first time.
    `Program Files`: the BioShock editor writes files next to its own folder. Choose a path
    without spaces (`D:\BioShockSDK`, not `D:\My Tools\BioShockSDK`): the setup stops at the
    effects database step when the path has a space.
-3. Let the installer finish. It creates a Start Menu group with four entries: SDK Manager,
-   UnrealEd, User Guide, and Uninstall.
+3. Let the installer finish. The Start menu group includes SDK Manager, UnrealEd,
+   User Guide and Uninstall. Selecting Legacy adds shortcuts for that SDK and guide.
 4. Keep "Open the SDK Manager" selected on the last page. The SDK Manager opens.
 
-The installer copies files only. It does not touch the game. The SDK Manager does the rest.
+The installer leaves the game unchanged. SDK Manager generates the content library from your game files.
 
 **NOTE:** A newer installer installs over an older one. Your generated files, your settings
 and your maps in the SDK folder are kept. See "After an update" below.
@@ -91,10 +134,6 @@ The setup runs these steps in this order.
 | Validate content library | Compares the result with the description that ships with the SDK. |
 | Export retail sources | Writes the class sources of each of the game's ten script packages into `<Package>\Classes\`, and the content those classes use (textures, meshes, effects, collision data) as files into `<Package>\Import\`. This is what Compile scripts compiles a game package from; see [33-UCC-and-Script-Packages.md](33-UCC-and-Script-Packages.md). A `<Package>\Classes\` folder that already holds files is kept. |
 | Write setup state | Records the setup in `System\SDKState.ini`. |
-
-**NOTE:** If the BioShock Remastered edition is installed and the 2007 edition is not, the
-SDK Manager reports it and asks for the 2007 edition. The Remastered files have a different
-format. The SDK cannot read them.
 
 ### When a step fails
 

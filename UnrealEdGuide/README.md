@@ -9,17 +9,24 @@ from your own copy of the game. The guide is for mappers and modders. It assumes
 know a level editor such as Hammer, Radiant or a newer Unreal Engine editor. It does not
 assume that you know UnrealEd, UnrealScript or BioShock's engine.
 
+The multi-target installer also offers experimental Steam Legacy Edition
+support. Start with [Choose the game](02-Setup.md#choose-the-game) for the
+supported build, paths and preview options. The examples below use 2007.
+
 ## Before you start
 
-You need three things:
+Install the SDK and run **Set up** in SDK Manager for each edition you use.
+The manager lives in `System\SDKManager.exe` under the SDK folder (default
+`C:\BioShockSDK`). Choose the workspace that matches your game.
 
-- The SDK, installed with its installer. The install folder (default `C:\BioShockSDK`) is
-  the SDK folder. It holds `System\UnrealEd.exe`, `System\SDKManager.exe`, `System\UCC.exe`,
-  the engine DLLs, the `.ini` files and the script packages.
-- A retail install of BioShock (2007, PC). The disc, Steam and GOG releases of the original
-  game are all this version. BioShock Remastered is not supported.
-- The content library: the folder `Content\` in the SDK folder. The SDK Manager makes it
-  from your own copy of the game at the first setup. See [02-Setup.md](02-Setup.md).
+| Game | Workspace |
+| --- | --- |
+| BioShock (2007), GOG or Steam | SDK folder |
+| Steam Legacy Edition build 29852 with English content (experimental) | `Legacy\` under the SDK folder |
+
+Each workspace has its own `System\UnrealEd.exe`, `System\UCC.exe` and
+`Content\` library. The manager builds the library from that edition's game
+files. Older GOG Remastered builds are unsupported.
 
 ## How to read this guide
 

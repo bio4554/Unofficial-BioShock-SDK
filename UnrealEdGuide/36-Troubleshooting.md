@@ -42,7 +42,8 @@ before you start it again.
 | Symptom | Cause | Correction |
 | --- | --- | --- |
 | The SDK Manager does not find the game. | The game was not installed through GOG or Steam, or it is on another drive. | Press Browse and select the game's install folder: the folder that holds `Builds\Release` and `Content`. |
-| The SDK Manager reports "BioShock Remastered was found". | Only the Remastered edition is installed. | Install the 2007 edition. The Remastered files have another format. |
+| The manager refuses a game folder. | Wrong target, modified files or unsupported build. | Select the matching SDK target. Use original GOG or Steam 2007 data or Steam Legacy Edition 29852. See [Setup](02-Setup.md). |
+| Legacy water, lighting or materials differ from the game. | The standalone preview approximates lighting and uses one texture per material. | Setup imports verified 2007 shaders automatically when found. For a custom game folder, select shaders.spk in SDK Manager. Check the baked level in the DX11 game. |
 | Verify retail install reports files that differ. | A game file was changed, patched, or is damaged. The report names the file. | Restore the game files from the store client (GOG: Verify / Repair; Steam: Verify integrity of game files). Run Set up again. |
 | The setup stops at "Extract effects database" with `Can't find file 'editor.BioFxExtract\...'` for every map. | The SDK folder's path has a space in it. | Uninstall, install into a folder whose path has no spaces (`D:\BioShockSDK`), and run Set up again. Delete `SoundEffects.ini`, `SoundDefs.ini`, `VisualEffects.ini` and `ModEffects.ini` from the game's `Content\Maps` folder if the failed run left them there. |
 | The setup stops at "Decook content library" with a map named in the message. | The engine could not read that map, or it ran out of memory. | Press Retry step. If it fails again, verify the game files and press Retry step. |

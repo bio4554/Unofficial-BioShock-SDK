@@ -163,7 +163,9 @@ that already exists in the package:
 
 It takes the same `SCALE=`, `GROUP=` and `RATE=` options. The file's animations replace every
 clip of the group's skeleton. The file's skeleton must have the mesh's bones in the same order.
-The game's own packages use it. Their skeletal mesh bodies load from a carved package, and
+The experimental Legacy SDK writes native 2012.2 spline clips for custom
+imports. Its stock script packages keep their original animation packs.
+For 2007, the game's skeletal mesh bodies load from a carved package, and
 `HAVOK BUILD` makes their animation packages from the `.glb` files the SDK Manager exported
 (see [33-UCC-and-Script-Packages.md](33-UCC-and-Script-Packages.md)).
 

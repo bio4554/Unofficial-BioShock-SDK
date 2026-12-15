@@ -37,6 +37,22 @@ ucc help <commandlet>
 prints the syntax and the parameters of one commandlet, for example `ucc help make` or
 `ucc help batchexport`. A name that is not a commandlet prints `Commandlet <name> not found`.
 
+## BioCheckPackage
+
+Run this read-only diagnostic with a path to a package.
+
+```
+ucc BioCheckPackage "C:\Games\BioShock\Builds\Release\Engine.U"
+```
+
+The 2007 SDK expects BioShock packages at version `141/56`. A package at
+`142/56` belongs to Remastered or Legacy Edition. Keep it outside the 2007 SDK.
+If the versions match, UCC reads the package tables and compares the bytes
+returned by the package loader and the texture streaming reader. The
+`BioCheckPackage OK` line reports the version, flags, compression, imports,
+exports and uncompressed size. The exit code is 0 for a match and 1 for
+failure. This check skips object creation and script execution.
+
 ## make
 
 ```

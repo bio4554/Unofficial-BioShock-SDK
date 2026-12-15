@@ -4,6 +4,17 @@ This document explains the Build menu, the difference between a saved map and a 
 the Bake Map dialog, the deployment procedure, and Play Map. Every mapper needs this
 document. Read it before you test a map in the game for the first time.
 
+The deployment paths and bulk catalog options below apply to BioShock 2007.
+
+For Steam Legacy Edition 29852, use the Legacy workspace and a disposable game
+copy for Play Map. Check `[Play] GameDir` in `Legacy\System\UnrealEd.ini` first.
+The game reads `ContentBaked\pc\Maps\EdPlay.bsm`. Keep the original bulk catalog
+and all 201 chunks. A Legacy bake reuses matching stock texture data and keeps
+new data and level lightmaps in the map. Stock animation and collision data can
+be preserved. There is no new Havok cooking. Check collision after changing
+geometry and verify materials in game. Some stock materials draw black on new
+geometry when the DX11 cache lacks the required shader.
+
 ## Before you start
 
 - The BioShock editor opens and shows your map.
@@ -67,6 +78,13 @@ Run every build step that applies to your changes. Run geometry before lighting,
 
 Generated data includes geometry, static lighting, cubemap captures and path data. Actor property changes can affect this data.
 Bake directly only if your changes affect none of this data. If you are not sure, run the required builds before you bake.
+
+**Repairing bright reflections from an earlier build.** If a rebuild turned the statue,
+water or windows in the Kashmir Restaurant in 1-Welcome bright white or green, reopen
+your working `.unr` in SDK 0.2.0 or later. Run Build > Rebuild Lighting Only, save
+and bake again. This replaces the reflections stored in the map. If only the reflections
+need updating, you can run `LIGHT BIOCUBEMAPS` in the command box instead of rebuilding
+all the lighting.
 
 The path build updates vent socket positions and the FrontPathNode used by Little Sisters.
 See [26-AI-Paths.md](26-AI-Paths.md) and [29-Little-Sisters-and-Gatherer-Vents.md](29-Little-Sisters-and-Gatherer-Vents.md).
