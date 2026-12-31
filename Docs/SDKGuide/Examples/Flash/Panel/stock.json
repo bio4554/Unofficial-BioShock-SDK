@@ -1,0 +1,4 @@
+[
+  { "symbol": "MapIcon_Health", "instance": "aid", "x": 202, "y": 183, "scale": 0.5 },
+  { "symbol": "MapIcon_Upgrade", "instance": "upgrade", "x": 438, "y": 183, "scale": 0.5 }
+]

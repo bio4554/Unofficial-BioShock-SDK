@@ -1,0 +1,22 @@
+{
+  "projectVersion": 1,
+  "target": "bioshock-2007",
+  "id": "sample.harborbell",
+  "name": "Harbor bell",
+  "author": "SDK sample",
+  "version": "1.0.0",
+  "components": [
+    {
+      "kind": "modIni",
+      "source": "Mod_Harbor.ini"
+    },
+    {
+      "kind": "newPackage",
+      "source": "HarborSettings",
+      "compile": [
+        "HarborOptions",
+        "HarborBell"
+      ]
+    }
+  ]
+}

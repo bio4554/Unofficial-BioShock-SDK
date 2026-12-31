@@ -180,13 +180,19 @@ copies of Mod Manager share downloads. Replacing a mod changes the
 library for every set and game folder of that edition, including both
 Steam and GOG 2007. This also applies when the version number stays the same.
 
+To see removal options, click the **three dots** or right-click the mod's
+tile. Choose **Remove mod** under the game folder you use. For a hidden
+mod, open **Manage mods**, select the game folder and the mod, then choose
+**Remove mod** near the top of its details.
+
 | What you want | What to do |
 | --- | --- |
 | Update a mod | Back up your saves. Use **Add mod** with the new file, check the affected sets and choose **Replace**. Play the intended set and review the changes. To go back, add the old file the same way. |
-| Stop using one mod in a set | In **Manage mods**, choose the set. Disable mods that require it first, then disable the mod and apply the changes. If nothing is left enabled, restore originals. |
+| Stop using one mod in a set | In **Manage mods**, choose the set and disable mods that require it first. Select the mod, choose **Remove mod > Disable in this set**, then **Apply mods**. If nothing is left enabled, choose **Restore originals**. |
+| Uninstall all applied mods in one game folder | For an applied mod, choose **Remove mod > Restore originals**. Review the changes before confirming. Your downloads, sets and saves stay available. |
 | Hide a tile | Choose **Library options > Hide from Library**. Find the download in **Manage mods** and use **Library options > Show in Library** to bring it back. |
 | Delete a set | Switch away from it or restore originals first. Use the set's three dots and choose **Delete mod set**. Downloads and saves remain. Read about [private campaigns](#find-your-saves) before deleting a set. |
-| Remove the shared download | Restore or switch away from the mod in each affected game folder. In **Manage mods**, select the mod and choose **Remove download**. Removing the download alone leaves installed files in place. |
+| Remove the shared download | Restore or switch away from the mod in each affected game folder. Choose **Remove mod > Remove download**. This disables the mod in every set in the selected folder and leaves installed files in place. |
 
 If another folder still uses the download, open that folder in
 **Manage mods**. Remove the mod from sets that use it. If you played

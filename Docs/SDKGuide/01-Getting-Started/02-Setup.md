@@ -386,7 +386,11 @@ An archive built for players cannot restore your editable sources.
 
 ## After an update
 
-When upgrading from 0.2.0 to 0.3.0, select each installed game in
+Upgrading from 0.3.0 to 0.3.3 keeps both content libraries. A configured
+workspace should show **Up to date**. If your mods add effect responses,
+apply your profile again in Mod Manager before playing.
+
+When upgrading from 0.2.0 to 0.3.3, select each installed game in
 SDK Manager and click **Update**. Allow time for each content library
 to rebuild and validate. This restores mesh collision settings and
 animation links. The update also refreshes game defaults, effects and

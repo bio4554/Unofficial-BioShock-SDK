@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "game": "bioshock-legacy",
+  "movie": "ContentBaked/pc/FlashMovies/pausePC.swf",
+  "originalSha256": "7bcdb816fc766a5d874e8cfcb48412533aabd6165551869ead32ab3dec5d1e12",
+  "edits": [
+    {
+      "selector": "b884/a59/target",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    }
+  ]
+}

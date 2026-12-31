@@ -1,0 +1,18 @@
+HEAD Head 1.25
+MATCH Root HandL HandR
+IMPACT 1 .15
+EASE .05 .8 0 .4 0 .7 24 0 .6 2
+HIT Chest Head .05 .12 .4 24 30 55
+LINK Grip Chest HandR HandL
+DEFAULTLINK Grip
+FOOTSET 160 .7 60
+FOOT 0 HipL KneeL AnkleL ToeL 1 0 0 0 6 -4 0 4 12 75 -55 .6 .1 .35 .75 .25 -.8 .9 40 95
+FOOT 1 HipR KneeR AnkleR ToeR 1 0 0 0 6 -4 0 4 12 75 -55 .6 .1 .35 .75 .25 -.8 .9 40 95
+AIM Sight Chest Idle 4 3 2 16384 32768
+POSE Sight Center Aim 0 0 0
+POSE Sight High Aim .25 8192 0
+POSE Sight Low Aim .5 -8192 0
+POSE Sight Left Aim .75 0 -8192
+POSE Sight Right Aim 1 0 8192
+CLIP Patrol KEYWORDS=Locomotion POOL=1 UNWEIGHTED=1
+CLIP Strike KEYWORDS=Attack

@@ -1,0 +1,23 @@
+{
+  "projectVersion": 1,
+  "target": "bioshock-2007",
+  "id": "sample.relay",
+  "name": "Relay panel",
+  "author": "SDK sample",
+  "version": "1.0.0",
+  "components": [
+    {
+      "kind": "flashPanel",
+      "source": "Relay.swf",
+      "target": "FP_Sample_Relay"
+    },
+    {
+      "kind": "newPackage",
+      "source": "RelayTools",
+      "compile": [
+        "RelaySwitch",
+        "FlashPanelHost"
+      ]
+    }
+  ]
+}

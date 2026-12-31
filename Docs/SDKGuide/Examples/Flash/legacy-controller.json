@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "game": "bioshock-legacy",
+  "movie": "ContentBaked/pc/FlashMovies/pause.swf",
+  "originalSha256": "7f9c6dae8fb530bb59846439b6e043494bce34cafc828a7183edccc2c2d4229c",
+  "edits": [
+    {
+      "selector": "b277/a51/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    },
+    {
+      "selector": "b277/a78/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    },
+    {
+      "selector": "b277/a105/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    },
+    {
+      "selector": "b277/a132/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    }
+  ]
+}

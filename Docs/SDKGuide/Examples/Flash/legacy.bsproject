@@ -1,0 +1,18 @@
+{
+  "projectVersion": 1,
+  "target": "bioshock-legacy",
+  "id": "sample.menupatch",
+  "name": "New Game menu example",
+  "author": "SDK sample",
+  "version": "1.0.0",
+  "components": [
+    {
+      "kind": "flashPatch",
+      "source": "legacy-mouse.json"
+    },
+    {
+      "kind": "flashPatch",
+      "source": "legacy-controller.json"
+    }
+  ]
+}

@@ -189,6 +189,26 @@ Use the matching file, package and source class from the selected edition.
    definitions. An unrelated map can omit new responses. An original
    missing response still produces the game's usual diagnostic.
 
+Test a round trip between maps when only one uses a source class.
+For example, an encounter map might embed an enemy class that the
+starting map never uses. The baker can mark the enemy's responses as
+filtered in the starting map and omit their effect specifications.
+Mod Manager keeps those additions inactive there, even after visiting
+the encounter map. You can keep both maps in the same mod.
+
+You can combine these additions with a BSSE plugin in the same mod
+or in separate mods. Mod Manager generates the shared
+`IGEffectsSystem.U` during **Apply**. Declare only the subsystems you
+edit. When launching a BSSE profile, **Play** checks the generated
+package against a fresh merge of the selected mods. This can take a
+little longer for large profiles.
+
+If Mod Manager 0.3.0 reports an unexpected override of
+`IGEffectsSystem.U` or the game crashes on return to a map, update
+Mod Manager to 0.3.3 or later. Review any changed files in **Manage mods**,
+then apply your profile again before choosing **Play**. You can use
+the same archive and maps.
+
 At one insertion point, names follow mod order and then their order in
 each mod. A name added by several mods appears once at the first matching
 position. Disabling one contributor keeps the others. Use the same

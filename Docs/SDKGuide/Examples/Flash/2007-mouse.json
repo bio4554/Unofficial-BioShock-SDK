@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "game": "bioshock-2007",
+  "movie": "Content/FlashMovies/pausePC.swf",
+  "originalSha256": "094ec86342ec0f4b58a2de3bbc61a3b146b37d928a786a4f054e207b6a5bd87b",
+  "edits": [
+    {
+      "selector": "b634/a25/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    },
+    {
+      "selector": "b634/a40/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    },
+    {
+      "selector": "b634/a55/p2",
+      "kind": "consoleCommand",
+      "expected": "open 0-lighthouse",
+      "replacement": "open ExampleHub"
+    }
+  ]
+}
